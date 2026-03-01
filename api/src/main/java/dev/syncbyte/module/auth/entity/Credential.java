@@ -1,6 +1,6 @@
-package fit.arize.module.auth.entity;
+package dev.syncbyte.module.auth.entity;
 
-import fit.arize.common.entity.BaseEntity;
+import dev.syncbyte.common.entity.BaseEntity;
 import jakarta.persistence.*;
 import lombok.*;
 
@@ -24,6 +24,4 @@ public class Credential extends BaseEntity {
     private boolean isEmailVerified;
 
     private boolean isLocked;
-
-
 }

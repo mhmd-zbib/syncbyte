@@ -1,7 +1,7 @@
-package fit.arize.module.auth.mapper;
+package dev.syncbyte.module.auth.mapper;
 
-import fit.arize.module.auth.dto.CreateCredentialInput;
-import fit.arize.module.auth.entity.Credential;
+import dev.syncbyte.module.auth.dto.CreateCredentialInput;
+import dev.syncbyte.module.auth.entity.Credential;
 import org.mapstruct.Mapper;
 
 @Mapper(componentModel = "spring")

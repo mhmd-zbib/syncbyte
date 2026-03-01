@@ -1,13 +1,11 @@
-package fit.arize.module.auth.controller;
+package dev.syncbyte.module.auth.controller;
 
-import fit.arize.module.auth.dto.AuthResponse;
-import fit.arize.module.auth.dto.LoginRequest;
-import fit.arize.module.auth.dto.SignupRequest;
-import fit.arize.module.auth.dto.TokenResponse;
-import fit.arize.module.auth.service.AuthService;
+import dev.syncbyte.module.auth.dto.AuthResponse;
+import dev.syncbyte.module.auth.dto.LoginRequest;
+import dev.syncbyte.module.auth.dto.SignupRequest;
+import dev.syncbyte.module.auth.dto.TokenResponse;
+import dev.syncbyte.module.auth.service.AuthService;
 import io.swagger.v3.oas.annotations.Operation;
-import io.swagger.v3.oas.annotations.responses.ApiResponse;
-import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;

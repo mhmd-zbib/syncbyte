@@ -3,15 +3,13 @@ import type {
   CourseSchema,
   CourseFiltersSchema,
   CourseLevelSchema,
-  CourseCategorySchema,
-  SortBySchema,
   CourseInstructorSchema,
   CoursesResponseSchema,
+  SortBySchema,
 } from "../schemas";
 
 export type Course = z.infer<typeof CourseSchema>;
 export type CourseLevel = z.infer<typeof CourseLevelSchema>;
-export type CourseCategoryValue = z.infer<typeof CourseCategorySchema>;
 export type CourseInstructor = z.infer<typeof CourseInstructorSchema>;
 export type SortBy = z.infer<typeof SortBySchema>;
 export type CourseFilters = z.infer<typeof CourseFiltersSchema>;
@@ -24,10 +22,7 @@ export const DEFAULT_FILTERS: CourseFilters = {
   sortBy: "newest",
 };
 
-export const COURSE_CATEGORIES: {
-  value: CourseFilters["category"];
-  label: string;
-}[] = [
+export const COURSE_CATEGORIES: { value: string; label: string }[] = [
   { value: "all", label: "All" },
   { value: "web-dev", label: "Web Dev" },
   { value: "data-science", label: "Data Science" },
@@ -36,9 +31,10 @@ export const COURSE_CATEGORIES: {
   { value: "security", label: "Security" },
 ];
 
-export const COURSE_LEVELS: { value: CourseLevel | "all"; label: string }[] = [
-  { value: "all", label: "All levels" },
-  { value: "beginner", label: "Beginner" },
-  { value: "intermediate", label: "Intermediate" },
-  { value: "advanced", label: "Advanced" },
-];
+export const COURSE_LEVELS: { value: CourseFilters["level"]; label: string }[] =
+  [
+    { value: "all", label: "All levels" },
+    { value: "BEGINNER", label: "Beginner" },
+    { value: "INTERMEDIATE", label: "Intermediate" },
+    { value: "ADVANCED", label: "Advanced" },
+  ];

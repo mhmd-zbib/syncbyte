@@ -1,6 +1,6 @@
-package fit.arize.security.authentication;
+package dev.syncbyte.security.authentication;
 
-import fit.arize.module.auth.entity.User;
+import dev.syncbyte.module.auth.entity.User;
 import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.security.core.Authentication;
 

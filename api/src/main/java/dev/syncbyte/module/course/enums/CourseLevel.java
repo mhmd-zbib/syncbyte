@@ -1,4 +1,4 @@
-package dev.syncbyte.module.enums;
+package dev.syncbyte.module.course.enums;
 
 public enum CourseLevel {
     BEGINNER,

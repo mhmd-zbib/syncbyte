@@ -1,9 +1,10 @@
-package fit.arize.security;
+package dev.syncbyte.security;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
-import fit.arize.common.exception.ErrorResponse;
-import fit.arize.security.filter.AuthenticationFilter;
-import fit.arize.security.token.JwtProperties;
+import dev.syncbyte.common.exception.ErrorResponse;
+import dev.syncbyte.security.filter.AuthenticationFilter;
+import dev.syncbyte.security.PublicApiRequestMatcher;
+import dev.syncbyte.security.token.JwtProperties;
 import lombok.RequiredArgsConstructor;
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
 import org.springframework.context.annotation.Bean;
@@ -36,6 +37,7 @@ public class SecurityConfig {
     private final AuthenticationFilter authenticationFilter;
     private final SecurityProperties securityProperties;
     private final ObjectMapper objectMapper;
+    private final PublicApiRequestMatcher publicApiRequestMatcher;
 
     @Bean
     public PasswordEncoder passwordEncoder() {
@@ -49,6 +51,7 @@ public class SecurityConfig {
             .cors(cors -> cors.configurationSource(corsConfigurationSource()))
             .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
             .authorizeHttpRequests(auth -> {
+                auth.requestMatchers(publicApiRequestMatcher).permitAll();
                 securityProperties.getPublicPaths().forEach(path -> auth.requestMatchers(path).permitAll());
                 auth.anyRequest().authenticated();
             })
@@ -77,11 +80,13 @@ public class SecurityConfig {
     @Bean
     public AuthenticationEntryPoint authenticationEntryPoint() {
         return (request, response, ex) -> {
+            String authError = (String) request.getAttribute(AuthenticationFilter.AUTH_ERROR_ATTR);
+            String message = authError != null ? authError : "Authentication required";
             response.setStatus(HttpStatus.UNAUTHORIZED.value());
             response.setContentType(MediaType.APPLICATION_JSON_VALUE);
             response.getWriter().write(objectMapper.writeValueAsString(
                 ErrorResponse.builder()
-                    .message("Authentication required")
+                    .message(message)
                     .httpStatus(HttpStatus.UNAUTHORIZED.value())
                     .timestamp(LocalDateTime.now())
                     .build()

@@ -1,7 +1,7 @@
-package fit.arize.module.auth.service;
+package dev.syncbyte.module.auth.service;
 
-import fit.arize.module.auth.dto.TokenPair;
-import fit.arize.security.token.TokenProvider;
+import dev.syncbyte.module.auth.dto.TokenPair;
+import dev.syncbyte.security.token.TokenProvider;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 

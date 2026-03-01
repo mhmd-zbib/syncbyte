@@ -1,10 +1,10 @@
-package fit.arize.module.auth.service;
+package dev.syncbyte.module.auth.service;
 
-import fit.arize.common.exception.AppException;
-import fit.arize.module.auth.dto.CreateCredentialInput;
-import fit.arize.module.auth.entity.Credential;
-import fit.arize.module.auth.entity.User;
-import fit.arize.module.auth.repository.CredentialRepository;
+import dev.syncbyte.common.exception.AppException;
+import dev.syncbyte.module.auth.dto.CreateCredentialInput;
+import dev.syncbyte.module.auth.entity.Credential;
+import dev.syncbyte.module.auth.entity.User;
+import dev.syncbyte.module.auth.repository.CredentialRepository;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.log4j.Log4j2;
 import org.springframework.http.HttpStatus;
@@ -36,7 +36,6 @@ public class CredentialService {
 
         credentialRepository.save(credential);
         log.info("Created credentials for user ID: {}", input.user().getId());
-
     }
 
     @Transactional

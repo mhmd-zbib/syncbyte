@@ -1,4 +1,4 @@
-package fit.arize.security.annotation;
+package dev.syncbyte.security.annotation;
 
 import java.lang.annotation.ElementType;
 import java.lang.annotation.Retention;

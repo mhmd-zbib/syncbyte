@@ -1,14 +1,13 @@
-package fit.arize.module.auth.service;
+package dev.syncbyte.module.auth.service;
 
-import fit.arize.common.exception.AppException;
-import fit.arize.module.auth.dto.*;
-import fit.arize.module.auth.entity.Credential;
-import fit.arize.module.auth.entity.User;
-import fit.arize.module.auth.mapper.AuthMapper;
-import fit.arize.module.auth.mapper.UserMapper;
-import fit.arize.module.profile.dto.CreateProfileInput;
-import fit.arize.module.profile.mapper.ProfileMapper;
-import fit.arize.module.profile.service.ProfileService;
+import dev.syncbyte.common.exception.AppException;
+import dev.syncbyte.module.auth.dto.*;
+import dev.syncbyte.module.auth.entity.User;
+import dev.syncbyte.module.auth.mapper.AuthMapper;
+import dev.syncbyte.module.auth.mapper.UserMapper;
+import dev.syncbyte.module.profile.dto.ProfileCreateRequest;
+import dev.syncbyte.module.profile.mapper.ProfileMapper;
+import dev.syncbyte.module.profile.service.ProfileService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.log4j.Log4j2;
 import org.springframework.http.HttpStatus;
@@ -24,11 +23,11 @@ public class AuthService {
 
     private final CredentialService credentialService;
     private final UserService userService;
-    private final ProfileService profileService;
-    private final ProfileMapper profileMapper;
     private final TokenService tokenService;
     private final UserMapper userMapper;
     private final AuthMapper authMapper;
+    private final ProfileService profileService;
+    private final ProfileMapper profileMapper;
 
     @Transactional
     public AuthResponse signup(SignupRequest request) {
@@ -36,8 +35,8 @@ public class AuthService {
         CreateUserInput createUserInput = userMapper.toCreateUserInput(request);
         User user = userService.createUser(createUserInput);
         CreateCredentialInput createCredentialInput = new CreateCredentialInput(user, request.password());
-        CreateProfileInput createProfileInput = profileMapper.toCreateProfileInput(request);
-        profileService.createProfile(user, createProfileInput);
+        ProfileCreateRequest profileCreateRequest = profileMapper.toCreateProfileInput(request);
+        profileService.createProfile(profileCreateRequest, user);
         credentialService.createCredential(createCredentialInput);
         TokenPair tokenPair = tokenService.generateTokenPair(user.getId());
         log.info("User signed up successfully with ID: {}", user.getId());
@@ -64,7 +63,6 @@ public class AuthService {
         UUID userId = tokenService.validateRefreshToken(refreshToken);
         String newAccessToken = tokenService.generateAccessToken(userId);
         log.info("Access token refreshed for user ID: {}", userId);
-        return new TokenResponse(newAccessToken, refreshToken );
+        return new TokenResponse(newAccessToken, refreshToken);
     }
-
 }

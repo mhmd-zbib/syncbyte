@@ -1,6 +1,7 @@
-package fit.arize.security.filter;
+package dev.syncbyte.security.filter;
 
-import fit.arize.security.authentication.AuthenticationStrategy;
+import dev.syncbyte.common.exception.AppException;
+import dev.syncbyte.security.authentication.AuthenticationStrategy;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
@@ -8,10 +9,10 @@ import jakarta.servlet.http.HttpServletResponse;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.log4j.Log4j2;
 import org.springframework.lang.NonNull;
+import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.web.authentication.WebAuthenticationDetailsSource;
-import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.stereotype.Component;
 import org.springframework.web.filter.OncePerRequestFilter;
 
@@ -25,6 +26,7 @@ import java.util.Optional;
 public class AuthenticationFilter extends OncePerRequestFilter {
     private final List<AuthenticationStrategy> authStrategies;
     public static final String CACHED_USER_ATTR = "CACHED_AUTHENTICATED_USER";
+    public static final String AUTH_ERROR_ATTR = "AUTH_ERROR";
 
     @Override
     protected void doFilterInternal(
@@ -43,17 +45,23 @@ public class AuthenticationFilter extends OncePerRequestFilter {
             if (!strategy.supports(request)) continue;
             Optional<String> token = strategy.extractToken(request);
             if (token.isEmpty()) continue;
-            Optional<Authentication> auth = strategy.authenticate(token.get());
-            if (auth.isPresent()) {
-                Authentication authentication = auth.get();
-                if (authentication instanceof UsernamePasswordAuthenticationToken upat) {
-                    upat.setDetails(new WebAuthenticationDetailsSource().buildDetails(request));
+            try {
+                Optional<Authentication> auth = strategy.authenticate(token.get());
+                if (auth.isPresent()) {
+                    Authentication authentication = auth.get();
+                    if (authentication instanceof UsernamePasswordAuthenticationToken upat) {
+                        upat.setDetails(new WebAuthenticationDetailsSource().buildDetails(request));
+                    }
+                    SecurityContextHolder.getContext().setAuthentication(authentication);
+                    strategy.getUser(authentication).ifPresent(user ->
+                            request.setAttribute(CACHED_USER_ATTR, user)
+                    );
+                    log.debug("Authenticated via {}: {}", strategy.getType(), authentication.getName());
+                    return;
                 }
-                SecurityContextHolder.getContext().setAuthentication(authentication);
-                strategy.getUser(authentication).ifPresent(user ->
-                        request.setAttribute(CACHED_USER_ATTR, user)
-                );
-                log.debug("Authenticated via {}: {}", strategy.getType(), authentication.getName());
+            } catch (AppException e) {
+                log.debug("Authentication failed via {}: {}", strategy.getType(), e.getMessage());
+                request.setAttribute(AUTH_ERROR_ATTR, e.getMessage());
                 return;
             }
         }

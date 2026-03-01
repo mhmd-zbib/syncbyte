@@ -1,11 +1,10 @@
-package fit.arize.module.auth.mapper;
+package dev.syncbyte.module.auth.mapper;
 
-import fit.arize.module.auth.dto.AuthResponse;
-import fit.arize.module.auth.dto.TokenPair;
-import fit.arize.module.auth.entity.User;
+import dev.syncbyte.module.auth.dto.AuthResponse;
+import dev.syncbyte.module.auth.dto.TokenPair;
+import dev.syncbyte.module.auth.entity.User;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
-
 
 @Mapper(componentModel = "spring")
 public interface AuthMapper {

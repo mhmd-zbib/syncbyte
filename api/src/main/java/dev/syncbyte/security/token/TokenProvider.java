@@ -1,4 +1,4 @@
-package fit.arize.security.token;
+package dev.syncbyte.security.token;
 
 import java.util.UUID;
 

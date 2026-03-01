@@ -1,13 +1,12 @@
-package fit.arize.module.auth.entity;
+package dev.syncbyte.module.auth.entity;
 
-import fit.arize.common.entity.BaseEntity;
-import fit.arize.common.enums.ActivityStatus;
-import fit.arize.common.enums.Role;
-import jakarta.persistence.Entity;
-import jakarta.persistence.EnumType;
-import jakarta.persistence.Enumerated;
-import jakarta.persistence.Table;
+import dev.syncbyte.common.entity.BaseEntity;
+import dev.syncbyte.module.auth.enums.ActivityStatus;
+import dev.syncbyte.module.auth.enums.Role;
+import dev.syncbyte.module.profile.entity.Profile;
+import jakarta.persistence.*;
 import lombok.*;
+import org.jspecify.annotations.NonNull;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
@@ -38,10 +37,11 @@ public class User extends BaseEntity implements UserDetails {
     @Builder.Default
     private boolean isSubscribed = false;
 
-    // ==================== UserDetails Implementation ====================
+    @OneToOne(mappedBy = "user", fetch = FetchType.LAZY)
+    private Profile profile;
 
     @Override
-    public Collection<? extends GrantedAuthority> getAuthorities() {
+    public @NonNull Collection<? extends GrantedAuthority> getAuthorities() {
         return Collections.singletonList(
                 new SimpleGrantedAuthority("ROLE_" + role.name())
         );
@@ -49,11 +49,11 @@ public class User extends BaseEntity implements UserDetails {
 
     @Override
     public String getPassword() {
-        return null; // JWT-based auth, no password in User entity
+        return null;
     }
 
     @Override
-    public String getUsername() {
+    public @NonNull String getUsername() {
         return email;
     }
 

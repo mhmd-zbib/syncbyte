@@ -1,11 +1,10 @@
-package fit.arize.module.auth.dto;
+package dev.syncbyte.module.auth.dto;
 
-import fit.arize.common.enums.Role;
+import dev.syncbyte.module.auth.enums.Role;
 
 public record CreateUserInput(
         String firstName,
         String lastName,
         String email,
         Role role
-) {
-}
+) {}

@@ -1,4 +1,4 @@
-package fit.arize.security.token;
+package dev.syncbyte.security.token;
 
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;

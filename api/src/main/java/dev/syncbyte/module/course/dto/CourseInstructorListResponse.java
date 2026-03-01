@@ -1,4 +1,11 @@
 package dev.syncbyte.module.course.dto;
 
-public class CourseInstructorListrResponse {
+import lombok.Builder;
+import lombok.Getter;
+
+@Getter
+@Builder
+public class CourseInstructorListResponse {
+    private String name;
+    private String avatarUrl;
 }

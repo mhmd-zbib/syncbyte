@@ -1,0 +1,28 @@
+spring:
+  application:
+    name: syncbyte
+  datasource:
+    url: jdbc:postgresql://localhost:5432/syncbyte
+    username: postgres
+    password: postgres
+  jpa:
+    hibernate:
+      ddl-auto: update
+  flyway:
+    enabled: true
+
+
+springdoc:
+  api-docs:
+    enabled: true
+    path: /v1/api-docs
+  swagger-ui:
+    enabled: true
+    path: /swagger-ui.html
+    operations-sorter: method
+    tags-sorter: alpha
+    display-request-duration: true
+
+jwt:
+  secret: local-secret-key-minimum-32-characters-long-for-local-dev
+

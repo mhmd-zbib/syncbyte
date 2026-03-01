@@ -1,4 +1,4 @@
-package fit.arize.module.auth.dto;
+package dev.syncbyte.module.auth.dto;
 
 public record TokenPair(String accessToken, String refreshToken) {
 }

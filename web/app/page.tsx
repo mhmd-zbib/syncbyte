@@ -1,16 +1,11 @@
-import type { Metadata } from "next";
+import type {Metadata} from "next";
 import Link from "next/link";
-import { ArrowRight, RefreshCw, Shield, Zap } from "lucide-react";
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
-import { Separator } from "@/components/ui/separator";
+import {ArrowRight, RefreshCw, Shield, Zap} from "lucide-react";
+import {LandingFooter} from "@/components/layout/landing-footer";
+import {Badge} from "@/components/ui/badge";
+import {Button} from "@/components/ui/button";
+import {Card, CardContent, CardDescription, CardHeader, CardTitle,} from "@/components/ui/card";
+import {Separator} from "@/components/ui/separator";
 
 export const metadata: Metadata = {
   title: "SyncByte — Keep everything in sync",
@@ -258,6 +253,7 @@ export default function Home() {
           </Card>
         </main>
       </div>
+      <LandingFooter/>
     </>
   );
 }

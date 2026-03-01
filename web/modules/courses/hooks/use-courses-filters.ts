@@ -18,7 +18,7 @@ export function useCoursesFilters() {
   const filters: CourseFilters = CourseFiltersSchema.parse({
     search: searchParams.get("search") ?? "",
     category: searchParams.get("category") ?? "all",
-    level: searchParams.get("level") ?? "all",
+    level: searchParams.get("level") ?? "all", // stored as "BEGINNER" etc. or "all"
     sortBy: searchParams.get("sortBy") ?? "newest",
   });
 

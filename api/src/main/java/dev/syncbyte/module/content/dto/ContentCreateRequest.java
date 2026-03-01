@@ -6,7 +6,7 @@ import lombok.Setter;
 
 @Getter
 @Setter
-public class CreateContentRequest {
+public class ContentCreateRequest {
 
     private User user;
 

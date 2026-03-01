@@ -1,7 +1,7 @@
-package fit.arize.security.annotation;
+package dev.syncbyte.security.annotation;
 
-import fit.arize.module.auth.entity.User;
-import fit.arize.security.filter.AuthenticationFilter;
+import dev.syncbyte.module.auth.entity.User;
+import dev.syncbyte.security.filter.AuthenticationFilter;
 import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.core.MethodParameter;
 import org.springframework.lang.NonNull;

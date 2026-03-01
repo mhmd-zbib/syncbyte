@@ -1,9 +1,8 @@
-import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
-import { LandingNavbar } from "@/components/layout/landing-navbar";
-import { LandingFooter } from "@/components/layout/landing-footer";
-import { Providers } from "./providers";
+import type {Metadata} from "next";
+import {Geist, Geist_Mono} from "next/font/google";
+import {Providers} from "./providers";
 import "./globals.css";
+import {AppNavbar} from "@/components/layout/app-navbar";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -36,9 +35,10 @@ export default function RootLayout({
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
         <Providers>
-          <LandingNavbar />
-          {children}
-          <LandingFooter />
+          <AppNavbar/>
+          <>
+            {children}
+          </>
         </Providers>
       </body>
     </html>

@@ -1,11 +1,12 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import axios from "axios";
+import { useAuthStore } from "@/store/auth.store";
 import { Eye, EyeOff, Loader2 } from "lucide-react";
 import {
   Form,
@@ -32,7 +33,12 @@ import type { LoginFormValues } from "../types";
 export function LoginForm() {
   const [showPassword, setShowPassword] = useState(false);
   const router = useRouter();
+  const isAuthenticated = useAuthStore((s) => s.isAuthenticated);
   const { mutate: login, isPending, error } = useLogin();
+
+  useEffect(() => {
+    if (isAuthenticated) router.replace("/courses");
+  }, [isAuthenticated, router]);
 
   const form = useForm<LoginFormValues>({
     resolver: zodResolver(LoginSchema),

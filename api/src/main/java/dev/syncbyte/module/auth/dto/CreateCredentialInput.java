@@ -1,6 +1,6 @@
-package fit.arize.module.auth.dto;
+package dev.syncbyte.module.auth.dto;
 
-import fit.arize.module.auth.entity.User;
+import dev.syncbyte.module.auth.entity.User;
 
 public record CreateCredentialInput(
         User user,

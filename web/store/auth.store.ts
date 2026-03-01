@@ -4,6 +4,8 @@ import { tokenStorage } from "@/lib/token";
 import type { AuthResponse } from "@/modules/auth/types";
 
 interface AuthState {
+  accessToken: string | null;
+  refreshToken: string | null;
   userId: string | null;
   isOnboarded: boolean;
   isSubscribed: boolean;
@@ -15,14 +17,21 @@ interface AuthState {
 export const useAuthStore = create<AuthState>()(
   persist(
     (set) => ({
+      accessToken: null,
+      refreshToken: null,
       userId: null,
       isOnboarded: false,
       isSubscribed: false,
       isAuthenticated: false,
 
       setAuth: (response) => {
+        // Persist tokens in both places:
+        // 1. Zustand state (serialised into sb_auth via partialize below)
+        // 2. Dedicated localStorage keys (read by api-client interceptors)
         tokenStorage.setTokens(response.accessToken, response.refreshToken);
         set({
+          accessToken: response.accessToken,
+          refreshToken: response.refreshToken,
           userId: response.userId,
           isOnboarded: response.isOnboarded,
           isSubscribed: response.isSubscribed,
@@ -33,6 +42,8 @@ export const useAuthStore = create<AuthState>()(
       clearAuth: () => {
         tokenStorage.clearTokens();
         set({
+          accessToken: null,
+          refreshToken: null,
           userId: null,
           isOnboarded: false,
           isSubscribed: false,
@@ -42,13 +53,22 @@ export const useAuthStore = create<AuthState>()(
     }),
     {
       name: "sb_auth",
-      // Tokens live in tokenStorage — only persist user meta here
       partialize: (state) => ({
+        accessToken: state.accessToken,
+        refreshToken: state.refreshToken,
         userId: state.userId,
         isOnboarded: state.isOnboarded,
         isSubscribed: state.isSubscribed,
         isAuthenticated: state.isAuthenticated,
       }),
+      // On page load: Zustand rehydrates from sb_auth → re-sync tokens
+      // back into the dedicated localStorage keys so api-client interceptors
+      // can read them without touching the store directly.
+      onRehydrateStorage: () => (state) => {
+        if (state?.accessToken && state?.refreshToken) {
+          tokenStorage.setTokens(state.accessToken, state.refreshToken);
+        }
+      },
     }
   )
 );

@@ -1,6 +1,5 @@
-package fit.arize.security.annotation;
+package dev.syncbyte.security.annotation;
 
-import fit.arize.common.enums.Role;
 import org.springframework.security.access.prepost.PreAuthorize;
 
 import java.lang.annotation.ElementType;
@@ -10,5 +9,5 @@ import java.lang.annotation.Target;
 
 @Target({ElementType.METHOD, ElementType.TYPE})
 @Retention(RetentionPolicy.RUNTIME)
-@PreAuthorize("hasRole('" + Role.ROLE_ADMIN + "')")
+@PreAuthorize("hasRole('ADMIN')")
 public @interface IsAdmin {}

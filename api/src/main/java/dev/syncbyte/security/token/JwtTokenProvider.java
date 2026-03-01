@@ -1,6 +1,6 @@
-package fit.arize.security.token;
+package dev.syncbyte.security.token;
 
-import fit.arize.common.exception.AppException;
+import dev.syncbyte.common.exception.AppException;
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.ExpiredJwtException;
 import io.jsonwebtoken.JwtException;

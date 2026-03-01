@@ -1,10 +1,11 @@
-package fit.arize.module.auth.service;
+package dev.syncbyte.module.auth.service;
 
-import fit.arize.common.enums.ActivityStatus;
-import fit.arize.common.exception.AppException;
-import fit.arize.module.auth.dto.CreateUserInput;
-import fit.arize.module.auth.entity.User;
-import fit.arize.module.auth.repository.UserRepository;
+import dev.syncbyte.module.auth.enums.ActivityStatus;
+import dev.syncbyte.common.exception.AppException;
+import dev.syncbyte.module.auth.dto.CreateUserInput;
+import dev.syncbyte.module.auth.entity.User;
+import dev.syncbyte.module.auth.repository.UserRepository;
+import dev.syncbyte.module.profile.service.ProfileService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.log4j.Log4j2;
 import org.springframework.http.HttpStatus;
@@ -20,6 +21,7 @@ import java.util.UUID;
 public class UserService {
 
     private final UserRepository userRepository;
+    private final ProfileService profileService;
 
     @Transactional
     public User createUser(CreateUserInput input) {

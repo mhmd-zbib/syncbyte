@@ -1,8 +1,8 @@
-package fit.arize.security.authentication;
+package dev.syncbyte.security.authentication;
 
-import fit.arize.module.auth.entity.User;
-import fit.arize.module.auth.service.UserService;
-import fit.arize.security.token.TokenProvider;
+import dev.syncbyte.module.auth.entity.User;
+import dev.syncbyte.module.auth.service.UserService;
+import dev.syncbyte.security.token.TokenProvider;
 import jakarta.servlet.http.HttpServletRequest;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.log4j.Log4j2;
@@ -45,19 +45,14 @@ public class JwtAuthenticationStrategy implements AuthenticationStrategy {
 
     @Override
     public Optional<Authentication> authenticate(String token) {
-        try {
-            UUID userId = tokenProvider.validateAccessToken(token);
-            User user = userService.findById(userId);
-            userService.validateUserIsActive(user);
-            UsernamePasswordAuthenticationToken auth = new UsernamePasswordAuthenticationToken(
-                    user, null, user.getAuthorities()
-            );
-            log.debug("JWT authenticated user: {} (Role: {})", user.getEmail(), user.getRole());
-            return Optional.of(auth);
-        } catch (Exception e) {
-            log.debug("JWT authentication failed: {}", e.getMessage());
-            return Optional.empty();
-        }
+        UUID userId = tokenProvider.validateAccessToken(token);
+        User user = userService.findById(userId);
+        userService.validateUserIsActive(user);
+        UsernamePasswordAuthenticationToken auth = new UsernamePasswordAuthenticationToken(
+                user, null, user.getAuthorities()
+        );
+        log.debug("JWT authenticated user: {} (Role: {})", user.getEmail(), user.getRole());
+        return Optional.of(auth);
     }
 
     @Override

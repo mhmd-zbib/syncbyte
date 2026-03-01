@@ -1,4 +1,4 @@
-package fit.arize.module.auth.dto;
+package dev.syncbyte.module.auth.dto;
 
 import java.util.UUID;
 

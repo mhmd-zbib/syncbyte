@@ -1,4 +1,4 @@
-package fit.arize.security;
+package dev.syncbyte.security;
 
 import lombok.Getter;
 import lombok.Setter;

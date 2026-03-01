@@ -1,11 +1,10 @@
-package fit.arize.module.auth.mapper;
+package dev.syncbyte.module.auth.mapper;
 
-import fit.arize.module.auth.dto.CreateUserInput;
-import fit.arize.module.auth.dto.SignupRequest;
+import dev.syncbyte.module.auth.dto.CreateUserInput;
+import dev.syncbyte.module.auth.dto.SignupRequest;
 import org.mapstruct.Mapper;
 
 @Mapper(componentModel = "spring")
 public interface UserMapper {
     CreateUserInput toCreateUserInput(SignupRequest request);
-
 }

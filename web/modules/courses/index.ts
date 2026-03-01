@@ -4,9 +4,6 @@ export { CourseCard } from "./components/course-card";
 export { CourseCardSkeleton } from "./components/course-card-skeleton";
 export { CourseFilter } from "./components/course-filter";
 
-// Data
-export { COURSES } from "./data/courses";
-
 // API
 export { fetchCourses } from "./apis/courses.api";
 
@@ -21,7 +18,6 @@ export type {
   Course,
   CourseFilters,
   CourseLevel,
-  CourseCategoryValue,
   SortBy,
   CoursesResponse,
 } from "./types";

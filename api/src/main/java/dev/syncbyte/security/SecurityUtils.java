@@ -1,7 +1,7 @@
-package fit.arize.security;
+package dev.syncbyte.security;
 
-import fit.arize.common.enums.Role;
-import fit.arize.module.auth.entity.User;
+import dev.syncbyte.module.auth.enums.Role;
+import dev.syncbyte.module.auth.entity.User;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 

@@ -1,7 +1,7 @@
-package fit.arize.module.auth.repository;
+package dev.syncbyte.module.auth.repository;
 
-import fit.arize.module.auth.entity.Credential;
-import fit.arize.module.auth.entity.User;
+import dev.syncbyte.module.auth.entity.Credential;
+import dev.syncbyte.module.auth.entity.User;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 import java.util.Optional;

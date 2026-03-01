@@ -8,12 +8,12 @@ export const COURSES: Course[] = [
     description:
       "Master modern React with hooks, context, suspense, and server components. Build real-world apps from scratch.",
     category: "web-dev",
-    level: "beginner",
+    level: "BEGINNER",
     instructor: { name: "Sarah Chen" },
     durationMinutes: 720,
     lessonCount: 48,
     enrolledCount: 12400,
-    rating: 4.9,
+    averageRating: 4.9,
     updatedAt: "2025-11-01T00:00:00Z",
   },
   {
@@ -23,12 +23,12 @@ export const COURSES: Course[] = [
     description:
       "Learn server actions, streaming, and edge deployment. Ship production-ready full-stack apps with Next.js 14.",
     category: "web-dev",
-    level: "intermediate",
+    level: "INTERMEDIATE",
     instructor: { name: "James Okafor" },
     durationMinutes: 960,
     lessonCount: 64,
     enrolledCount: 8700,
-    rating: 4.8,
+    averageRating: 4.8,
     updatedAt: "2025-12-10T00:00:00Z",
   },
   {
@@ -38,12 +38,12 @@ export const COURSES: Course[] = [
     description:
       "From pandas and NumPy to machine learning. Covers EDA, visualisation, scikit-learn, and model deployment.",
     category: "data-science",
-    level: "beginner",
+    level: "BEGINNER",
     instructor: { name: "Priya Nair" },
     durationMinutes: 1080,
     lessonCount: 72,
     enrolledCount: 21300,
-    rating: 4.7,
+    averageRating: 4.7,
     updatedAt: "2025-10-15T00:00:00Z",
   },
   {
@@ -53,12 +53,12 @@ export const COURSES: Course[] = [
     description:
       "Containerise services, orchestrate with Kubernetes, set up CI/CD pipelines, and manage cluster health at scale.",
     category: "devops",
-    level: "intermediate",
+    level: "INTERMEDIATE",
     instructor: { name: "Luca Ferretti" },
     durationMinutes: 840,
     lessonCount: 56,
     enrolledCount: 6200,
-    rating: 4.8,
+    averageRating: 4.8,
     updatedAt: "2025-09-20T00:00:00Z",
   },
   {
@@ -68,12 +68,12 @@ export const COURSES: Course[] = [
     description:
       "Build iOS and Android apps with a single codebase. Navigation, animations, push notifications, and App Store publishing.",
     category: "mobile",
-    level: "intermediate",
+    level: "INTERMEDIATE",
     instructor: { name: "Amara Diallo" },
     durationMinutes: 780,
     lessonCount: 52,
     enrolledCount: 5100,
-    rating: 4.6,
+    averageRating: 4.6,
     updatedAt: "2025-11-25T00:00:00Z",
   },
   {
@@ -81,14 +81,14 @@ export const COURSES: Course[] = [
     slug: "ethical-hacking-fundamentals",
     title: "Ethical Hacking Fundamentals",
     description:
-      "Penetration testing, network scanning, vulnerability assessment, and responsible disclosure — for defenders and testers.",
+      "Penetration testing, network scanning, vulnerability assessment, and responsible disclosure.",
     category: "security",
-    level: "beginner",
+    level: "BEGINNER",
     instructor: { name: "Raj Patel" },
     durationMinutes: 660,
     lessonCount: 44,
     enrolledCount: 9800,
-    rating: 4.7,
+    averageRating: 4.7,
     updatedAt: "2025-08-30T00:00:00Z",
   },
   {
@@ -98,12 +98,12 @@ export const COURSES: Course[] = [
     description:
       "Deep dive into generics, conditional types, template literals, declaration merging, and building type-safe libraries.",
     category: "web-dev",
-    level: "advanced",
+    level: "ADVANCED",
     instructor: { name: "Elena Vasquez" },
     durationMinutes: 540,
     lessonCount: 36,
     enrolledCount: 4300,
-    rating: 4.9,
+    averageRating: 4.9,
     updatedAt: "2026-01-05T00:00:00Z",
   },
   {
@@ -113,12 +113,12 @@ export const COURSES: Course[] = [
     description:
       "Neural networks, CNNs, RNNs, transformers, and fine-tuning pre-trained models. Hands-on with real datasets.",
     category: "data-science",
-    level: "advanced",
+    level: "ADVANCED",
     instructor: { name: "Yuki Tanaka" },
     durationMinutes: 1200,
     lessonCount: 80,
     enrolledCount: 7600,
-    rating: 4.8,
+    averageRating: 4.8,
     updatedAt: "2025-12-01T00:00:00Z",
   },
   {
@@ -128,12 +128,12 @@ export const COURSES: Course[] = [
     description:
       "Provision AWS, GCP, and Azure resources declaratively. Remote state, modules, workspaces, and GitOps workflows.",
     category: "devops",
-    level: "advanced",
+    level: "ADVANCED",
     instructor: { name: "Fatima Al-Rashid" },
     durationMinutes: 600,
     lessonCount: 40,
     enrolledCount: 3900,
-    rating: 4.7,
+    averageRating: 4.7,
     updatedAt: "2025-07-18T00:00:00Z",
   },
   {
@@ -143,12 +143,12 @@ export const COURSES: Course[] = [
     description:
       "Learn Swift from scratch, build UIKit and SwiftUI apps, integrate APIs, and publish to the App Store.",
     category: "mobile",
-    level: "beginner",
+    level: "BEGINNER",
     instructor: { name: "Tom Nguyen" },
     durationMinutes: 900,
     lessonCount: 60,
     enrolledCount: 11200,
-    rating: 4.6,
+    averageRating: 4.6,
     updatedAt: "2025-10-08T00:00:00Z",
   },
   {
@@ -158,12 +158,12 @@ export const COURSES: Course[] = [
     description:
       "OWASP Top 10, XSS, CSRF, SQL injection, JWT hardening, and building a secure-by-default Node.js API.",
     category: "security",
-    level: "intermediate",
+    level: "INTERMEDIATE",
     instructor: { name: "Daniel Park" },
     durationMinutes: 720,
     lessonCount: 48,
     enrolledCount: 6700,
-    rating: 4.8,
+    averageRating: 4.8,
     updatedAt: "2026-01-20T00:00:00Z",
   },
   {
@@ -173,12 +173,12 @@ export const COURSES: Course[] = [
     description:
       "Write advanced SQL, model data with dbt, build dashboards, and understand data warehousing fundamentals.",
     category: "data-science",
-    level: "intermediate",
+    level: "INTERMEDIATE",
     instructor: { name: "Chloe Dubois" },
     durationMinutes: 480,
     lessonCount: 32,
     enrolledCount: 5500,
-    rating: 4.5,
+    averageRating: 4.5,
     updatedAt: "2025-06-12T00:00:00Z",
   },
 ];

@@ -13,7 +13,7 @@ export function CourseGrid() {
   return (
     <div className="flex flex-col gap-8">
       <CourseFilter
-        totalCount={data?.total ?? 0}
+        totalCount={data?.totalElements ?? 0}
         isFetching={isFetching}
       />
 
@@ -32,7 +32,7 @@ export function CourseGrid() {
             <CourseCardSkeleton key={i} />
           ))}
         </div>
-      ) : data?.courses.length === 0 ? (
+      ) : data?.content.length === 0 ? (
         <div className="flex flex-col items-center justify-center py-24 gap-2 text-center">
           <p className="text-zinc-300 text-base font-medium">No courses found</p>
           <p className="text-zinc-600 text-sm">
@@ -41,7 +41,7 @@ export function CourseGrid() {
         </div>
       ) : (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {data?.courses.map((course) => (
+          {data?.content.map((course) => (
             <CourseCard key={course.id} course={course} />
           ))}
         </div>
