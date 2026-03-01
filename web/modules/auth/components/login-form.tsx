@@ -7,7 +7,7 @@ import { useRouter } from "next/navigation";
 import Link from "next/link";
 import axios from "axios";
 import { useAuthStore } from "@/store/auth.store";
-import { Eye, EyeOff, Loader2 } from "lucide-react";
+import { AlertCircle, Eye, EyeOff, Loader2 } from "lucide-react";
 import {
   Form,
   FormControl,
@@ -26,6 +26,8 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
+import { Alert, AlertDescription } from "@/components/ui/alert";
+import { Separator } from "@/components/ui/separator";
 import { LoginSchema } from "../schemas";
 import { useLogin } from "../hooks/use-login";
 import type { LoginFormValues } from "../types";
@@ -42,31 +44,23 @@ export function LoginForm() {
 
   const form = useForm<LoginFormValues>({
     resolver: zodResolver(LoginSchema),
-    defaultValues: {
-      email: "",
-      password: "",
-    },
+    defaultValues: { email: "", password: "" },
   });
 
   function onSubmit(values: LoginFormValues) {
-    login(values, {
-      onSuccess: () => router.push("/courses"),
-    });
+    login(values, { onSuccess: () => router.push("/courses") });
   }
 
   const errorMessage = error
     ? axios.isAxiosError(error)
-      ? ((error.response?.data?.message as string | undefined) ??
-        "Invalid email or password.")
+      ? ((error.response?.data?.message as string | undefined) ?? "Invalid email or password.")
       : "Something went wrong. Please try again."
     : null;
 
   return (
     <Card className="w-full max-w-md bg-zinc-900/60 border-zinc-800">
       <CardHeader className="pb-2">
-        <CardTitle className="text-zinc-50 text-2xl font-bold">
-          Welcome back
-        </CardTitle>
+        <CardTitle className="text-zinc-50 text-2xl font-bold">Welcome back</CardTitle>
         <CardDescription className="text-zinc-400">
           Sign in to your SyncByte account.
         </CardDescription>
@@ -74,10 +68,7 @@ export function LoginForm() {
 
       <CardContent>
         <Form {...form}>
-          <form
-            onSubmit={form.handleSubmit(onSubmit)}
-            className="flex flex-col gap-5"
-          >
+          <form onSubmit={form.handleSubmit(onSubmit)} className="flex flex-col gap-5">
             <FormField
               control={form.control}
               name="email"
@@ -119,20 +110,16 @@ export function LoginForm() {
                         className="bg-zinc-800/60 border-zinc-700 text-zinc-50 placeholder:text-zinc-500 pr-10"
                         {...field}
                       />
-                      <button
+                      <Button
                         type="button"
+                        variant="ghost"
+                        size="icon"
                         onClick={() => setShowPassword((v) => !v)}
-                        className="absolute right-3 top-1/2 -translate-y-1/2 text-zinc-500 hover:text-zinc-300 transition-colors"
-                        aria-label={
-                          showPassword ? "Hide password" : "Show password"
-                        }
+                        aria-label={showPassword ? "Hide password" : "Show password"}
+                        className="absolute right-0 top-0 h-full w-10 text-zinc-500 hover:text-zinc-300 hover:bg-transparent"
                       >
-                        {showPassword ? (
-                          <EyeOff className="h-4 w-4" />
-                        ) : (
-                          <Eye className="h-4 w-4" />
-                        )}
-                      </button>
+                        {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+                      </Button>
                     </div>
                   </FormControl>
                   <FormMessage />
@@ -141,9 +128,10 @@ export function LoginForm() {
             />
 
             {errorMessage && (
-              <p className="text-sm text-red-400 rounded-md bg-red-400/10 border border-red-400/20 px-3 py-2">
-                {errorMessage}
-              </p>
+              <Alert variant="destructive" className="border-red-500/30 bg-red-500/10 text-red-400">
+                <AlertCircle className="h-4 w-4" />
+                <AlertDescription>{errorMessage}</AlertDescription>
+              </Alert>
             )}
 
             <Button
@@ -152,10 +140,7 @@ export function LoginForm() {
               className="w-full bg-white text-zinc-950 hover:bg-zinc-200 font-semibold"
             >
               {isPending ? (
-                <>
-                  <Loader2 className="h-4 w-4 animate-spin" />
-                  Signing in...
-                </>
+                <><Loader2 className="h-4 w-4 animate-spin" /> Signing in…</>
               ) : (
                 "Sign in"
               )}
@@ -164,7 +149,9 @@ export function LoginForm() {
         </Form>
       </CardContent>
 
-      <CardFooter className="justify-center border-t border-zinc-800 pt-5">
+      <Separator className="bg-zinc-800" />
+
+      <CardFooter className="justify-center pt-5">
         <p className="text-sm text-zinc-500">
           Don&apos;t have an account?{" "}
           <Link

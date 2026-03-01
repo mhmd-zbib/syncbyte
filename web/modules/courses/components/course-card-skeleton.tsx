@@ -1,47 +1,53 @@
-import {
-  Card,
-  CardContent,
-  CardFooter,
-  CardHeader,
-} from "@/components/ui/card";
-import { Separator } from "@/components/ui/separator";
 import { Skeleton } from "@/components/ui/skeleton";
+import { Card, CardContent, CardFooter } from "@/components/ui/card";
+import { Separator } from "@/components/ui/separator";
 
 export function CourseCardSkeleton() {
   return (
-    <Card className="flex flex-col bg-zinc-900/60 border-zinc-800 rounded-2xl overflow-hidden gap-0 py-0">
+    <Card className="gap-0 rounded-2xl overflow-hidden p-0">
+      {/* Level accent line */}
+      <div className="h-[2px] w-full bg-muted" />
+
       {/* Thumbnail */}
-      <Skeleton className="aspect-video w-full rounded-none bg-zinc-800" />
+      <Skeleton className="aspect-video w-full rounded-none" />
 
-      {/* Header */}
-      <CardHeader className="px-5 pt-4 pb-0 gap-2">
-        <Skeleton className="h-4 w-3/4 bg-zinc-800" />
-        <Skeleton className="h-4 w-1/2 bg-zinc-800" />
-      </CardHeader>
-
-      {/* Content */}
-      <CardContent className="px-5 pt-3 pb-0 flex flex-col gap-3">
-        <div className="flex flex-col gap-1.5">
-          <Skeleton className="h-3 w-full bg-zinc-800" />
-          <Skeleton className="h-3 w-4/5 bg-zinc-800" />
+      {/* Body */}
+      <CardContent className="flex flex-col flex-1 px-4 pt-4 pb-0 gap-3">
+        {/* Level dot + label */}
+        <div className="flex items-center gap-1.5">
+          <Skeleton className="h-1.5 w-1.5 rounded-full" />
+          <Skeleton className="h-2.5 w-14 rounded" />
         </div>
+
+        {/* Title */}
+        <div className="flex flex-col gap-1.5">
+          <Skeleton className="h-3.5 w-4/5 rounded" />
+          <Skeleton className="h-3.5 w-3/5 rounded" />
+        </div>
+
+        {/* Description */}
+        <div className="flex flex-col gap-1">
+          <Skeleton className="h-3 w-full rounded" />
+          <Skeleton className="h-3 w-4/5 rounded" />
+        </div>
+
+        {/* Instructor */}
         <div className="flex items-center gap-2">
-          <Skeleton className="h-6 w-6 rounded-full bg-zinc-800 shrink-0" />
-          <Skeleton className="h-3 w-24 bg-zinc-800" />
+          <Skeleton className="h-5 w-5 rounded-full shrink-0" />
+          <Skeleton className="h-2.5 w-24 rounded" />
         </div>
       </CardContent>
 
       {/* Footer */}
-      <CardFooter className="px-5 pt-3 pb-5 flex flex-col gap-3 mt-auto">
-        <Separator className="bg-zinc-800" />
+      <CardFooter className="px-4 pt-3 pb-4 flex flex-col gap-3 mt-auto">
+        <Separator />
         <div className="flex items-center justify-between w-full">
-          <Skeleton className="h-3 w-16 bg-zinc-800" />
-          <Skeleton className="h-3 w-14 bg-zinc-800" />
-          <Skeleton className="h-3 w-12 bg-zinc-800" />
-        </div>
-        <div className="flex items-center justify-between w-full">
-          <Skeleton className="h-5 w-20 rounded-full bg-zinc-800" />
-          <Skeleton className="h-8 w-16 rounded-full bg-zinc-800" />
+          <div className="flex items-center gap-3">
+            <Skeleton className="h-2.5 w-6 rounded" />
+            <Skeleton className="h-2.5 w-10 rounded" />
+            <Skeleton className="h-2.5 w-8 rounded" />
+          </div>
+          <Skeleton className="h-2.5 w-12 rounded" />
         </div>
       </CardFooter>
     </Card>

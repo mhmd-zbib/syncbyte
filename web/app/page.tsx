@@ -2,6 +2,7 @@ import type {Metadata} from "next";
 import Link from "next/link";
 import {ArrowRight, RefreshCw, Shield, Zap} from "lucide-react";
 import {LandingFooter} from "@/components/layout/landing-footer";
+import {HeroCTA} from "@/components/landing/hero-cta";
 import {Badge} from "@/components/ui/badge";
 import {Button} from "@/components/ui/button";
 import {Card, CardContent, CardDescription, CardHeader, CardTitle,} from "@/components/ui/card";
@@ -129,26 +130,7 @@ export default function Home() {
               configuration.
             </p>
 
-            <div className="flex flex-col sm:flex-row items-center gap-3 mt-2">
-              <Button
-                asChild
-                size="lg"
-                className="rounded-full px-8 bg-white text-zinc-950 hover:bg-zinc-200 font-semibold shadow-lg shadow-white/10 transition-all"
-              >
-                <Link href="/login">
-                  Get Started
-                  <ArrowRight className="ml-2 h-4 w-4" />
-                </Link>
-              </Button>
-              <Button
-                asChild
-                variant="ghost"
-                size="lg"
-                className="rounded-full px-8 text-zinc-400 hover:text-zinc-50 hover:bg-zinc-800 transition-all"
-              >
-                <Link href="#features">See how it works</Link>
-              </Button>
-            </div>
+            <HeroCTA />
           </section>
 
           {/* ── Stats bar ────────────────────────────────────── */}
@@ -243,9 +225,9 @@ export default function Home() {
             <Button
               asChild
               size="lg"
-              className="relative rounded-full px-8 bg-white text-zinc-950 hover:bg-zinc-200 font-semibold shadow-lg shadow-white/10 transition-all"
+              className="relative rounded-full px-8 bg-white text-zinc-950 hover:bg-zinc-100 font-semibold shadow-lg shadow-white/10 transition-all"
             >
-              <Link href="/login">
+              <Link href="/signup">
                 Get Started free
                 <ArrowRight className="ml-2 h-4 w-4" />
               </Link>

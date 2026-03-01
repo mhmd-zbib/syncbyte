@@ -1,50 +1,79 @@
 "use client";
 
+import { BookOpen, RefreshCw, SearchX } from "lucide-react";
+import { EmptyState } from "@/components/common/empty-state";
+import { ErrorState } from "@/components/common/error-state";
 import { useCourses } from "../hooks/use-courses";
+import { useCoursesFilters } from "../hooks/use-courses-filters";
 import { CourseCard } from "./course-card";
 import { CourseCardSkeleton } from "./course-card-skeleton";
-import { CourseFilter } from "./course-filter";
 
-const SKELETON_COUNT = 6;
+const SKELETON_COUNT = 9;
 
 export function CourseGrid() {
-  const { data, isLoading, isFetching, isError } = useCourses();
+  const { data, isLoading, isError } = useCourses();
+  const { filters, resetFilters } = useCoursesFilters();
+
+  const hasActiveFilters =
+    filters.search !== "" ||
+    filters.category !== "all" ||
+    filters.level !== "all" ||
+    filters.sortBy !== "newest";
+
+  if (isError) {
+    return (
+      <ErrorState
+        icon={RefreshCw}
+        title="Failed to load courses"
+        description="Something went wrong on our end. Please refresh the page."
+        onRetry={() => window.location.reload()}
+        retryLabel="Refresh"
+      />
+    );
+  }
+
+  if (isLoading) {
+    return (
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        {Array.from({ length: SKELETON_COUNT }).map((_, i) => (
+          <CourseCardSkeleton key={i} />
+        ))}
+      </div>
+    );
+  }
+
+  if (!data?.content.length) {
+    return (
+      <EmptyState
+        icon={SearchX}
+        title="No courses found"
+        description={
+          hasActiveFilters
+            ? "Try adjusting your filters or clearing your search."
+            : "No courses have been published yet."
+        }
+        action={
+          hasActiveFilters
+            ? { label: "Clear all filters", onClick: resetFilters }
+            : undefined
+        }
+      />
+    );
+  }
 
   return (
-    <div className="flex flex-col gap-8">
-      <CourseFilter
-        totalCount={data?.totalElements ?? 0}
-        isFetching={isFetching}
-      />
+    <div className="flex flex-col gap-6">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        {data.content.map((course) => (
+          <CourseCard key={course.id} course={course} />
+        ))}
+      </div>
 
-      {isError ? (
-        <div className="flex flex-col items-center justify-center py-24 gap-2 text-center">
-          <p className="text-zinc-300 text-base font-medium">
-            Something went wrong
-          </p>
-          <p className="text-zinc-600 text-sm">
-            Failed to load courses. Please try again.
-          </p>
-        </div>
-      ) : isLoading ? (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {Array.from({ length: SKELETON_COUNT }).map((_, i) => (
-            <CourseCardSkeleton key={i} />
-          ))}
-        </div>
-      ) : data?.content.length === 0 ? (
-        <div className="flex flex-col items-center justify-center py-24 gap-2 text-center">
-          <p className="text-zinc-300 text-base font-medium">No courses found</p>
-          <p className="text-zinc-600 text-sm">
-            Try adjusting your filters or search term
-          </p>
-        </div>
-      ) : (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {data?.content.map((course) => (
-            <CourseCard key={course.id} course={course} />
-          ))}
-        </div>
+      {data.last === false && (
+        <p className="flex items-center justify-center gap-2 text-xs text-muted-foreground pt-2">
+          <BookOpen className="h-3.5 w-3.5" />
+          Showing {data.content.length} of {data.totalElements} courses
+        </p>
       )}
     </div>
   );

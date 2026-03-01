@@ -1,126 +1,203 @@
 "use client";
 
-import {useEffect, useState} from "react";
-import {Search} from "lucide-react";
-import {Input} from "@/components/ui/input";
-import {Select, SelectContent, SelectItem, SelectTrigger, SelectValue,} from "@/components/ui/select";
-import {ToggleGroup, ToggleGroupItem} from "@/components/ui/toggle-group";
-import {useCoursesStore} from "../store/courses.store";
-import type {CourseFilters} from "../types";
-import {COURSE_CATEGORIES, COURSE_LEVELS} from "../types";
+import { useRef } from "react";
+import { Search, X, SlidersHorizontal } from "lucide-react";
+import { Input } from "@/components/ui/input";
+import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
+import { Separator } from "@/components/ui/separator";
+import { Skeleton } from "@/components/ui/skeleton";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
+import { useCoursesFilters } from "../hooks/use-courses-filters";
+import type { CourseFilters } from "../types";
+import { COURSE_CATEGORIES, COURSE_LEVELS } from "../types";
 
 interface CourseFilterProps {
-    totalCount: number;
-    isFetching: boolean;
+  totalCount: number;
+  isFetching: boolean;
 }
 
-export function CourseFilter({totalCount, isFetching}: CourseFilterProps) {
-    const {filters, setFilters} = useCoursesStore();
+export function CourseFilter({ totalCount, isFetching }: CourseFilterProps) {
+  const { filters, setFilters, resetFilters } = useCoursesFilters();
+  const searchRef = useRef<HTMLInputElement>(null);
 
-    // Local search state — debounced before hitting the store/API
-    const [searchInput, setSearchInput] = useState(filters.search);
+  const activeCount = [
+    filters.category !== "all",
+    filters.level !== "all",
+    filters.sortBy !== "newest",
+  ].filter(Boolean).length;
 
-    useEffect(() => {
-        const timer = setTimeout(() => {
-            setFilters({search: searchInput});
-        }, 400);
-        return () => clearTimeout(timer);
-    }, [searchInput, setFilters]);
+  function handleSearchSubmit(e: React.FormEvent) {
+    e.preventDefault();
+    setFilters({ search: searchRef.current?.value.trim() ?? "" });
+  }
 
-    // Keep local input in sync if store is reset externally
-    useEffect(() => {
-        setSearchInput(filters.search);
-    }, [filters.search]);
+  function handleSearchClear() {
+    setFilters({ search: "" });
+    if (searchRef.current) searchRef.current.value = "";
+    searchRef.current?.focus();
+  }
 
-    return (
-        <div className="flex flex-col gap-4">
-            {/* Row 1: search + selects */}
-            <div className="flex flex-col sm:flex-row gap-3">
-                <div className="relative flex-1">
-                    <Search
-                        className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-zinc-500 pointer-events-none"/>
-                    <Input
-                        placeholder="Search courses..."
-                        value={searchInput}
-                        onChange={(e) => setSearchInput(e.target.value)}
-                        className="pl-9 bg-zinc-900/60 border-zinc-800 text-zinc-50 placeholder:text-zinc-500 focus-visible:border-zinc-600 focus-visible:ring-0"
-                    />
-                </div>
+  return (
+    <div className="flex flex-col gap-5">
+      {/* Mobile-only inline search */}
+      <form onSubmit={handleSearchSubmit} role="search" className="relative sm:hidden flex items-center">
+        <Button
+          type="submit"
+          variant="ghost"
+          size="icon"
+          aria-label="Search"
+          className="absolute left-0 h-9 w-9 text-muted-foreground hover:text-foreground hover:bg-transparent"
+        >
+          <Search className="h-4 w-4" />
+        </Button>
+        <Input
+          ref={searchRef}
+          type="search"
+          defaultValue={filters.search}
+          key={filters.search}
+          placeholder="Search courses…"
+          autoComplete="off"
+          className="h-9 pl-9 pr-9 [&::-webkit-search-cancel-button]:hidden"
+        />
+        {filters.search && (
+          <Button
+            type="button"
+            variant="ghost"
+            size="icon"
+            onClick={handleSearchClear}
+            className="absolute right-0 h-9 w-9 text-muted-foreground hover:text-foreground hover:bg-transparent"
+          >
+            <X className="h-3.5 w-3.5" />
+          </Button>
+        )}
+      </form>
 
-                <div className="flex gap-2">
-                    <Select
-                        value={filters.level}
-                        onValueChange={(v) =>
-                            setFilters({level: v as CourseFilters["level"]})
-                        }
-                    >
-                        <SelectTrigger
-                            className="bg-zinc-900/60 border-zinc-800 text-zinc-300 hover:border-zinc-600 focus:ring-0 w-[140px]">
-                            <SelectValue placeholder="Level"/>
-                        </SelectTrigger>
-                        <SelectContent className="bg-zinc-900 border-zinc-800 text-zinc-50">
-                            {COURSE_LEVELS.map(({value, label}) => (
-                                <SelectItem
-                                    key={value}
-                                    value={value}
-                                    className="focus:bg-zinc-800 focus:text-zinc-50"
-                                >
-                                    {label}
-                                </SelectItem>
-                            ))}
-                        </SelectContent>
-                    </Select>
+      {/* Controls row */}
+      <div className="flex items-center justify-between gap-3 flex-wrap">
+        <div className="flex items-center gap-2">
+          {/* Filters label + active count badge */}
+          <div className="flex items-center gap-1.5 text-muted-foreground mr-1">
+            <SlidersHorizontal className="h-3.5 w-3.5" />
+            <span className="text-xs font-medium hidden sm:inline">Filters</span>
+            {activeCount > 0 && (
+              <Badge className="h-4 w-4 p-0 flex items-center justify-center rounded-full text-[9px] font-bold">
+                {activeCount}
+              </Badge>
+            )}
+          </div>
 
-                    <Select
-                        value={filters.sortBy}
-                        onValueChange={(v) =>
-                            setFilters({sortBy: v as CourseFilters["sortBy"]})
-                        }
-                    >
-                        <SelectTrigger
-                            className="bg-zinc-900/60 border-zinc-800 text-zinc-300 hover:border-zinc-600 focus:ring-0 w-[140px]">
-                            <SelectValue placeholder="Sort by"/>
-                        </SelectTrigger>
-                        <SelectContent className="bg-zinc-900 border-zinc-800 text-zinc-50">
-                            <SelectItem value="newest" className="focus:bg-zinc-800 focus:text-zinc-50">
-                                Newest
-                            </SelectItem>
-                            <SelectItem value="popular" className="focus:bg-zinc-800 focus:text-zinc-50">
-                                Most popular
-                            </SelectItem>
-                            <SelectItem value="rating" className="focus:bg-zinc-800 focus:text-zinc-50">
-                                Top rated
-                            </SelectItem>
-                        </SelectContent>
-                    </Select>
-                </div>
-            </div>
+          <Select
+            value={filters.level}
+            onValueChange={(v) => setFilters({ level: v as CourseFilters["level"] })}
+          >
+            <SelectTrigger className="h-8 px-3 text-xs w-auto gap-1.5">
+              <SelectValue placeholder="Level" />
+            </SelectTrigger>
+            <SelectContent>
+              {COURSE_LEVELS.map(({ value, label }) => (
+                <SelectItem key={value} value={value} className="text-xs">
+                  {label}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
 
-            {/* Row 2: category pills + count */}
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                <ToggleGroup
-                    type="single"
-                    value={filters.category}
-                    onValueChange={(v) => {
-                        if (v) setFilters({category: v as CourseFilters["category"]});
-                    }}
-                    className="flex-wrap justify-start gap-2"
-                >
-                    {COURSE_CATEGORIES.map(({value, label}) => (
-                        <ToggleGroupItem
-                            key={value}
-                            value={value}
-                            className="rounded-full border border-zinc-800 bg-zinc-900/60 text-zinc-400 text-xs px-4 h-8 hover:bg-zinc-800 hover:text-zinc-50 data-[state=on]:bg-zinc-100 data-[state=on]:text-zinc-950 data-[state=on]:border-transparent transition-all"
-                        >
-                            {label}
-                        </ToggleGroupItem>
-                    ))}
-                </ToggleGroup>
+          <Select
+            value={filters.sortBy}
+            onValueChange={(v) => setFilters({ sortBy: v as CourseFilters["sortBy"] })}
+          >
+            <SelectTrigger className="h-8 px-3 text-xs w-auto gap-1.5">
+              <SelectValue placeholder="Sort" />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="newest" className="text-xs">Newest</SelectItem>
+              <SelectItem value="popular" className="text-xs">Most popular</SelectItem>
+              <SelectItem value="rating" className="text-xs">Top rated</SelectItem>
+            </SelectContent>
+          </Select>
 
-                <span className="text-sm text-zinc-500 shrink-0 sm:ml-4 tabular-nums">
-          {isFetching ? "…" : `${totalCount} course${totalCount !== 1 ? "s" : ""}`}
-        </span>
-            </div>
+          {activeCount > 0 && (
+            <Button
+              variant="ghost"
+              size="sm"
+              onClick={resetFilters}
+              className="h-8 px-2.5 text-xs text-muted-foreground hover:text-foreground gap-1"
+            >
+              <X className="h-3 w-3" />
+              Clear
+            </Button>
+          )}
         </div>
-    );
+
+        {/* Result count */}
+        <span className="text-xs text-muted-foreground tabular-nums shrink-0">
+          {isFetching ? (
+            <Skeleton className="inline-block w-16 h-3" />
+          ) : (
+            <>
+              <span className="text-foreground font-medium">{totalCount}</span>
+              {" "}course{totalCount !== 1 ? "s" : ""}
+            </>
+          )}
+        </span>
+      </div>
+
+      {/* Category pills */}
+      <ToggleGroup
+        type="single"
+        value={filters.category}
+        onValueChange={(v) => {
+          if (v) setFilters({ category: v as CourseFilters["category"] });
+        }}
+        className="flex-wrap justify-start gap-1.5"
+      >
+        {COURSE_CATEGORIES.map(({ value, label }) => (
+          <ToggleGroupItem
+            key={value}
+            value={value}
+            className="rounded-full border border-border bg-transparent text-muted-foreground text-xs font-medium px-3.5 h-7 hover:border-border/80 hover:text-foreground hover:bg-accent data-[state=on]:border-primary/40 data-[state=on]:bg-primary/10 data-[state=on]:text-primary transition-all duration-150"
+          >
+            {label}
+          </ToggleGroupItem>
+        ))}
+      </ToggleGroup>
+
+      {/* Active search + level chips */}
+      {(filters.search || filters.level !== "all") && (
+        <div className="flex items-center gap-2 flex-wrap">
+          <span className="text-xs text-muted-foreground">Active:</span>
+          {filters.search && (
+            <Badge
+              variant="outline"
+              className="gap-1.5 cursor-pointer pr-1.5"
+              onClick={() => setFilters({ search: "" })}
+            >
+              &ldquo;{filters.search}&rdquo;
+              <X className="h-2.5 w-2.5 text-muted-foreground" />
+            </Badge>
+          )}
+          {filters.level !== "all" && (
+            <Badge
+              variant="outline"
+              className="gap-1.5 cursor-pointer pr-1.5"
+              onClick={() => setFilters({ level: "all" })}
+            >
+              {COURSE_LEVELS.find((l) => l.value === filters.level)?.label}
+              <X className="h-2.5 w-2.5 text-muted-foreground" />
+            </Badge>
+          )}
+        </div>
+      )}
+
+      <Separator />
+    </div>
+  );
 }
