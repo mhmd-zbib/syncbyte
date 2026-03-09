@@ -13,6 +13,7 @@ public class UploadSessionMapper {
                                   String objectKey, String bucket, long partSize, long totalParts) {
         return UploadSession.builder()
                 .uploadId(uploadId)
+                .lessonId(request.lessonId())
                 .objectKey(objectKey)
                 .bucket(bucket)
                 .filename(request.filename())

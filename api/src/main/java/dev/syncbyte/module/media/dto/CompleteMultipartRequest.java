@@ -1,15 +1,9 @@
 package dev.syncbyte.module.media.dto;
 
-import java.util.List;
+import jakarta.validation.constraints.NotBlank;
 
 public record CompleteMultipartRequest(
-        String uploadId,
-        String objectKey,
-        List<Part> parts
+        @NotBlank(message = "Upload ID is required")
+        String uploadId
 ) {
-    public record Part(
-            int partNumber,
-            String etag
-    ) {
-    }
 }

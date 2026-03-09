@@ -1,6 +1,7 @@
 package dev.syncbyte.module.course.dto;
 
 import dev.syncbyte.module.course.enums.CourseLevel;
+import dev.syncbyte.module.course.enums.CourseStatus;
 import lombok.Builder;
 import lombok.Getter;
 
@@ -11,6 +12,7 @@ import java.time.LocalDateTime;
 public class CourseListResponse {
     private String id;
     private String title;
+    private CourseStatus status;
     private String description;
     private String thumbnailUrl;
     private CourseLevel level;

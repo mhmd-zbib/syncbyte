@@ -1,6 +1,5 @@
 package dev.syncbyte.module.media.entity;
 
-import dev.syncbyte.common.enums.ContentType;
 import dev.syncbyte.common.enums.UploadStatus;
 import jakarta.persistence.*;
 import lombok.*;
@@ -23,6 +22,10 @@ public class UploadSession {
     @Column(name = "upload_id", nullable = false, unique = true)
     private String uploadId;
 
+    /** The lesson this upload is associated with. */
+    @Column(name = "lesson_id", nullable = false)
+    private UUID lessonId;
+
     @Column(name = "object_key", nullable = false)
     private String objectKey;
 
@@ -32,9 +35,9 @@ public class UploadSession {
     @Column(name = "filename", nullable = false)
     private String filename;
 
-    @Enumerated(EnumType.STRING)
+    /** MIME type string, e.g. "video/mp4". */
     @Column(name = "content_type", nullable = false)
-    private ContentType contentType;
+    private String contentType;
 
     @Column(name = "total_size", nullable = false)
     private long totalSize;
