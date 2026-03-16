@@ -9,8 +9,8 @@ const footerLinks = [
 
 export function LandingFooter() {
 	return (
-		<footer className="relative bg-zinc-950">
-			<Separator className="bg-zinc-800" />
+		<footer className="relative bg-background">
+			<Separator />
 			<div className="mx-auto max-w-5xl px-6 py-8 flex flex-col sm:flex-row items-center justify-between gap-4">
 				<Link
 					href="/"
@@ -22,9 +22,9 @@ export function LandingFooter() {
 						alt="SyncByte"
 						width={20}
 						height={20}
-						className="rounded-xs opacity-70 group-hover:opacity-100 transition-opacity"
+						className="rounded-xs opacity-60 group-hover:opacity-100 transition-opacity"
 					/>
-					<span className="font-semibold tracking-tight text-zinc-500 group-hover:text-zinc-300 transition-colors text-sm">
+					<span className="font-semibold tracking-tight text-muted-foreground group-hover:text-foreground transition-colors text-sm">
 						SyncByte
 					</span>
 				</Link>
@@ -36,12 +36,12 @@ export function LandingFooter() {
 								{i > 0 && (
 									<Separator
 										orientation="vertical"
-										className="h-3 bg-zinc-800 mx-1"
+										className="h-3 mx-1"
 									/>
 								)}
 								<Link
 									href={href}
-									className="text-sm text-zinc-600 hover:text-zinc-300 transition-colors px-1"
+									className="text-sm text-muted-foreground hover:text-foreground transition-colors px-1"
 								>
 									{label}
 								</Link>
@@ -50,7 +50,7 @@ export function LandingFooter() {
 					</ul>
 				</nav>
 
-				<span className="text-xs text-zinc-600">
+				<span className="text-xs text-muted-foreground">
 					© {new Date().getFullYear()} SyncByte
 				</span>
 			</div>

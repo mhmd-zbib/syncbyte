@@ -18,6 +18,7 @@ public class LessonResponse {
     private LessonStatus status;
     private VideoStatus videoStatus;
     private String videoKey;
+    private String hlsKey;
     private int durationSeconds;
     private LocalDateTime createdAt;
     private LocalDateTime updatedAt;

@@ -33,3 +33,9 @@ minio:
   bucket: syncbyte
   presign-expiry-seconds: 3600
 
+storage:
+  hot-path: ./data/hot   # override to /opt/syncbyte/hot in production
+  demotion-days: 30
+  disk-warning-pct: 75
+  disk-critical-pct: 90
+

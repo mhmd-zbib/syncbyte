@@ -26,6 +26,7 @@ export function useNavSearch() {
   const urlSearch = isCoursesPage ? (searchParams.get("search") ?? "") : "";
 
   const [value, setValue] = useState(urlSearch);
+  const [suggestionsOpen, setSuggestionsOpen] = useState(false);
 
   // Track the previous pathname/search string to detect external URL changes
   // (browser back/forward, filter panel clearing, etc.) without calling setState
@@ -46,6 +47,7 @@ export function useNavSearch() {
 
   const onChange = useCallback((e: React.ChangeEvent<HTMLInputElement>) => {
     setValue(e.target.value);
+    setSuggestionsOpen(true);
   }, []);
 
   /**
@@ -54,32 +56,35 @@ export function useNavSearch() {
    * preserving the other active filters (category, level, sortBy).
    */
   const onSubmit = useCallback(
-    (e?: React.FormEvent) => {
-      e?.preventDefault();
-      const trimmed = value.trim();
+      (e?: React.FormEvent) => {
+        e?.preventDefault();
+        const trimmed = value.trim();
 
-      if (isCoursesPage) {
-        const params = new URLSearchParams(searchParams.toString());
-        if (trimmed) {
-          params.set("search", trimmed);
+        if (isCoursesPage) {
+          const params = new URLSearchParams(searchParams.toString());
+          if (trimmed) {
+            params.set("search", trimmed);
+          } else {
+            params.delete("search");
+          }
+          router.push(`/courses${params.size ? `?${params}` : ""}`, {
+            scroll: false,
+          });
         } else {
-          params.delete("search");
+          // Navigate fresh — drop stale filter state
+          const params = new URLSearchParams();
+          if (trimmed) params.set("search", trimmed);
+          router.push(`/courses${params.size ? `?${params}` : ""}`);
         }
-        router.push(`/courses${params.size ? `?${params}` : ""}`, {
-          scroll: false,
-        });
-      } else {
-        // Navigate fresh — drop stale filter state
-        const params = new URLSearchParams();
-        if (trimmed) params.set("search", trimmed);
-        router.push(`/courses${params.size ? `?${params}` : ""}`);
-      }
-    },
-    [isCoursesPage, router, searchParams, value]
+
+        setSuggestionsOpen(false);
+      },
+      [isCoursesPage, router, searchParams, value]
   );
 
   const onClear = useCallback(() => {
     setValue("");
+    setSuggestionsOpen(false);
     if (isCoursesPage) {
       const params = new URLSearchParams(searchParams.toString());
       params.delete("search");
@@ -89,13 +94,33 @@ export function useNavSearch() {
     }
   }, [isCoursesPage, router, searchParams]);
 
+
+  const closeSuggestions = useCallback(() => setSuggestionsOpen(false), []);
+  const openSuggestions = useCallback(() => setSuggestionsOpen(true), []);
+
   const onKeyDown = useCallback(
-    (e: React.KeyboardEvent<HTMLInputElement>) => {
-      if (e.key === "Enter") onSubmit();
-      if (e.key === "Escape") onClear();
-    },
-    [onClear, onSubmit]
+      (e: React.KeyboardEvent<HTMLInputElement>) => {
+        if (e.key === "Enter") onSubmit();
+        if (e.key === "Escape") {
+          if (suggestionsOpen) {
+            setSuggestionsOpen(false);
+          } else {
+            onClear();
+          }
+        }
+      },
+      [onClear, onSubmit, suggestionsOpen]
   );
 
-  return { value, onChange, onSubmit, onClear, onKeyDown, isCoursesPage };
+  return {
+    value,
+    onChange,
+    onSubmit,
+    onClear,
+    onKeyDown,
+    isCoursesPage,
+    suggestionsOpen,
+    closeSuggestions,
+    openSuggestions,
+  };
 }

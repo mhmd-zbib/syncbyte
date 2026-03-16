@@ -6,6 +6,9 @@ import dev.syncbyte.module.media.dto.UploadStatusResponse;
 import dev.syncbyte.module.media.entity.UploadSession;
 import org.springframework.stereotype.Component;
 
+import java.time.Instant;
+import java.time.temporal.ChronoUnit;
+
 @Component
 public class UploadSessionMapper {
 
@@ -21,6 +24,8 @@ public class UploadSessionMapper {
                 .totalSize(request.size())
                 .partSize(partSize)
                 .totalParts(totalParts)
+                .checksum(request.checksum())
+                .expiresAt(Instant.now().plus(24, ChronoUnit.HOURS))
                 .status(UploadStatus.INITIATED)
                 .build();
     }

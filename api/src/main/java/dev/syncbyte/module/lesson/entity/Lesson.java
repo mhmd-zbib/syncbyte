@@ -40,5 +40,7 @@ public class Lesson extends BaseEntity {
 
     private String videoKey;
 
+    private String hlsKey;
+
     private int durationSeconds;
 }

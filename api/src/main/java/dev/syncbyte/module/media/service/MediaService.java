@@ -16,6 +16,8 @@ import dev.syncbyte.module.media.repository.UploadSessionRepository;
 import dev.syncbyte.module.media.repository.VideoChunkRepository;
 import io.minio.*;
 import io.minio.GetPresignedObjectUrlArgs;
+import io.minio.StatObjectArgs;
+import io.minio.StatObjectResponse;
 import io.minio.http.Method;
 import io.minio.messages.DeleteObject;
 import lombok.RequiredArgsConstructor;
@@ -40,8 +42,8 @@ import java.util.stream.Collectors;
  *
  * <p>Object layout inside the {@code syncbyte} bucket:
  * <pre>
- *   courses/{courseId}/lessons/{lessonId}/{filename}           ← final assembled video
- *   courses/{courseId}/lessons/{lessonId}/.chunks/{uploadId}/part_{n}  ← temporary chunks
+ *   courses/{courseId}/lessons/{lessonId}/{filename}           <- final assembled video
+ *   courses/{courseId}/lessons/{lessonId}/.chunks/{uploadId}/part_{n}  <- temporary chunks
  * </pre>
  */
 @Slf4j
@@ -57,6 +59,7 @@ public class MediaService {
     private final UploadSessionRepository uploadSessionRepository;
     private final VideoChunkRepository videoChunkRepository;
     private final UploadSessionMapper uploadSessionMapper;
+    private final TranscodeService transcodeService;
 
     // -----------------------------------------------------------------------
     // Legacy single-presign (backwards compatible)
@@ -105,6 +108,10 @@ public class MediaService {
                     .build());
         }
         videoChunkRepository.saveAll(chunks);
+
+        // Mark lesson as uploading
+        lesson.setVideoStatus(VideoStatus.UPLOADING);
+        lessonRepository.save(lesson);
 
         return new StartMultipartResponse(uploadId, objectKey, PART_SIZE, totalParts);
     }
@@ -168,6 +175,7 @@ public class MediaService {
     /**
      * Assembles all uploaded chunks into the final video object using MinIO's
      * {@code composeObject} API, then removes the temporary chunk objects.
+     * After assembly, kicks off async FFmpeg transcoding.
      */
     @Transactional
     public CompleteMultipartResponse completeMultipartUpload(CompleteMultipartRequest request, User user) {
@@ -205,6 +213,28 @@ public class MediaService {
                     HttpStatus.INTERNAL_SERVER_ERROR);
         }
 
+        // Verify assembled object size matches declared total size
+        try {
+            StatObjectResponse stat = minioClient.statObject(
+                    StatObjectArgs.builder()
+                            .bucket(session.getBucket())
+                            .object(session.getObjectKey())
+                            .build()
+            );
+            if (stat.size() != session.getTotalSize()) {
+                session.setStatus(UploadStatus.FAILED);
+                uploadSessionRepository.save(session);
+                throw new AppException(
+                        "Assembled size mismatch: expected %d bytes but got %d".formatted(
+                                session.getTotalSize(), stat.size()),
+                        HttpStatus.BAD_REQUEST);
+            }
+        } catch (AppException e) {
+            throw e;
+        } catch (Exception e) {
+            log.warn("Could not stat assembled object for upload {}: {}", session.getUploadId(), e.getMessage());
+        }
+
         // Remove temporary chunk objects
         removeChunkObjects(session, chunks);
 
@@ -217,6 +247,9 @@ public class MediaService {
         lesson.setVideoKey(session.getObjectKey());
         lesson.setVideoStatus(VideoStatus.UPLOADED);
         lessonRepository.save(lesson);
+
+        // Enqueue transcoding job — worker picks it up asynchronously
+        transcodeService.queueJob(lesson.getId(), lesson.getCourse().getId(), session.getObjectKey());
 
         return new CompleteMultipartResponse(session.getObjectKey(), null);
     }
@@ -235,6 +268,30 @@ public class MediaService {
         session.setStatus(UploadStatus.ABORTED);
         uploadSessionRepository.save(session);
         videoChunkRepository.deleteByUploadId(uploadId);
+    }
+
+    // -----------------------------------------------------------------------
+    // Upload session status / resume
+    // -----------------------------------------------------------------------
+
+    @Transactional(readOnly = true)
+    public UploadResumeResponse getUploadStatus(String uploadId, User user) {
+        UploadSession session = findSessionWithOwnerCheck(uploadId, user);
+        List<Integer> uploadedParts = videoChunkRepository
+                .findByUploadIdOrderByPartNumberAsc(uploadId)
+                .stream()
+                .filter(c -> c.getStatus() == ChunkStatus.UPLOADED)
+                .map(VideoChunk::getPartNumber)
+                .collect(Collectors.toList());
+        return new UploadResumeResponse(
+                session.getUploadId(),
+                session.getObjectKey(),
+                session.getFilename(),
+                session.getTotalParts(),
+                session.getPartSize(),
+                session.getStatus(),
+                uploadedParts
+        );
     }
 
     // -----------------------------------------------------------------------

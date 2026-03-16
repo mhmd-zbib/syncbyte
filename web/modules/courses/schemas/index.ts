@@ -7,10 +7,13 @@ export const CourseInstructorSchema = z.object({
   avatarUrl: z.string().url().nullish(),
 });
 
+export const CourseStatusSchema = z.enum(["DRAFT", "PUBLISHED", "ARCHIVED"]);
+
 export const CourseSchema = z.object({
   id: z.string(),
   slug: z.string(),
   title: z.string(),
+  status: CourseStatusSchema.nullish(),
   description: z.string().nullish(),
   thumbnailUrl: z.string().nullish(),
   level: CourseLevelSchema,
@@ -34,6 +37,18 @@ export const CourseFiltersSchema = z.object({
   sortBy: SortBySchema.default("newest"),
 });
 
+export const CourseSuggestionSchema = z.object({
+  id: z.string(),
+  slug: z.string(),
+  title: z.string(),
+  thumbnailUrl: z.string().nullish(),
+  category: z.string().nullish(),
+  enrolledCount: z.number().int().nonnegative(),
+  averageRating: z.number().min(0).nullish(),
+});
+
+export const CourseSuggestionsResponseSchema = z.array(CourseSuggestionSchema);
+
 export const CoursesResponseSchema = z.object({
   content: z.array(CourseSchema),
   page: z.number().int(),
@@ -41,4 +56,35 @@ export const CoursesResponseSchema = z.object({
   totalElements: z.number().int(),
   totalPages: z.number().int(),
   last: z.boolean(),
+});
+
+export const CourseCreateRequestSchema = z.object({
+  title: z.string().min(3, "Title must be at least 3 characters").max(200),
+  description: z.string().max(2000).optional(),
+  level: CourseLevelSchema,
+  category: z.string().optional(),
+  language: z.string().optional(),
+  durationMinutes: z.number().int().positive().optional(),
+  thumbnailUrl: z.string().url("Must be a valid URL").optional().or(z.literal("")),
+});
+
+export const CourseCreateResponseSchema = z.object({
+  id: z.string(),
+  slug: z.string(),
+  title: z.string(),
+  status: z.string().optional(),
+});
+
+export const CourseUpdateRequestSchema = z.object({
+  title: z.string().min(3, "Title must be at least 3 characters").max(200).optional(),
+  description: z.string().max(2000).optional(),
+  level: CourseLevelSchema.optional(),
+  category: z.string().optional(),
+  language: z.string().optional(),
+  thumbnailUrl: z.string().url("Must be a valid URL").optional().or(z.literal("")),
+  durationMinutes: z.number().int().positive().optional(),
+});
+
+export const CourseStatusUpdateRequestSchema = z.object({
+  status: CourseStatusSchema,
 });

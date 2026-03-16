@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
   BookOpen,
+  GraduationCap,
   LayoutDashboard,
   LogOut,
   Settings,
@@ -39,7 +40,7 @@ export function NavUserMenu() {
 
   // ── Not yet hydrated — neutral skeleton, no layout shift ─────────────────
   if (!isHydrated) {
-    return <Skeleton className="h-8 w-20 rounded-lg bg-zinc-800/60" />;
+    return <Skeleton className="h-8 w-20 rounded-lg" />;
   }
 
   // ── Logged OUT — single "Sign in" button ──────────────────────────────────
@@ -48,7 +49,7 @@ export function NavUserMenu() {
       <Button
         asChild
         size="sm"
-        className="h-8 px-4 text-xs font-semibold rounded-lg bg-white text-zinc-950 hover:bg-zinc-100 shadow-sm shadow-white/10"
+        className="h-8 px-4 text-xs font-semibold rounded-lg"
       >
         <Link href="/login">Sign in</Link>
       </Button>
@@ -76,47 +77,54 @@ export function NavUserMenu() {
       <DropdownMenuContent
         align="end"
         sideOffset={10}
-        className="w-52 bg-zinc-900 border-zinc-800 text-zinc-50 shadow-xl shadow-black/40 rounded-xl p-1"
+        className="w-52 rounded-xl p-1"
       >
-        <DropdownMenuLabel className="px-2 py-1.5 text-xs text-zinc-500 font-normal truncate">
+        <DropdownMenuLabel className="px-2 py-1.5 text-xs text-muted-foreground font-normal truncate">
           {userId ? `${userId.slice(0, 12)}…` : "My Account"}
         </DropdownMenuLabel>
 
-        <DropdownMenuSeparator className="bg-zinc-800 my-1" />
+        <DropdownMenuSeparator className="my-1" />
 
         <DropdownMenuGroup>
-          <DropdownMenuItem asChild className="gap-2.5 focus:bg-zinc-800 cursor-pointer">
+          <DropdownMenuItem asChild className="gap-2.5 cursor-pointer">
             <Link href="/profile">
-              <UserCircle2 className="h-4 w-4 text-zinc-400" />
+              <UserCircle2 className="h-4 w-4 text-muted-foreground" />
               Profile
             </Link>
           </DropdownMenuItem>
 
-          <DropdownMenuItem asChild className="gap-2.5 focus:bg-zinc-800 cursor-pointer">
+          <DropdownMenuItem asChild className="gap-2.5 cursor-pointer">
             <Link href="/courses">
-              <BookOpen className="h-4 w-4 text-zinc-400" />
-              My Courses
+              <BookOpen className="h-4 w-4 text-muted-foreground" />
+              Browse Courses
             </Link>
           </DropdownMenuItem>
 
-          <DropdownMenuItem asChild className="gap-2.5 focus:bg-zinc-800 cursor-pointer">
+          <DropdownMenuItem asChild className="gap-2.5 cursor-pointer">
+            <Link href="/teach">
+              <GraduationCap className="h-4 w-4 text-muted-foreground" />
+              Instructor Hub
+            </Link>
+          </DropdownMenuItem>
+
+          <DropdownMenuItem asChild className="gap-2.5 cursor-pointer">
             <Link href="/dashboard">
-              <LayoutDashboard className="h-4 w-4 text-zinc-400" />
+              <LayoutDashboard className="h-4 w-4 text-muted-foreground" />
               Dashboard
             </Link>
           </DropdownMenuItem>
         </DropdownMenuGroup>
 
-        <DropdownMenuSeparator className="bg-zinc-800 my-1" />
+        <DropdownMenuSeparator className="my-1" />
 
-        <DropdownMenuItem asChild className="gap-2.5 focus:bg-zinc-800 cursor-pointer">
+        <DropdownMenuItem asChild className="gap-2.5 cursor-pointer">
           <Link href="/settings">
-            <Settings className="h-4 w-4 text-zinc-400" />
+            <Settings className="h-4 w-4 text-muted-foreground" />
             Settings
           </Link>
         </DropdownMenuItem>
 
-        <DropdownMenuSeparator className="bg-zinc-800 my-1" />
+        <DropdownMenuSeparator className="my-1" />
 
         <DropdownMenuItem
           onClick={handleLogout}

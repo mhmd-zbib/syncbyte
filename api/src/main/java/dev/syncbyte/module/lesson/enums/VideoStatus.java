@@ -2,5 +2,9 @@ package dev.syncbyte.module.lesson.enums;
 
 public enum VideoStatus {
     PENDING,
-    UPLOADED
+    UPLOADING,
+    UPLOADED,
+    PROCESSING,
+    READY,
+    FAILED
 }

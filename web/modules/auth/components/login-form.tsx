@@ -58,10 +58,10 @@ export function LoginForm() {
     : null;
 
   return (
-    <Card className="w-full max-w-md bg-zinc-900/60 border-zinc-800">
+    <Card className="w-full max-w-md">
       <CardHeader className="pb-2">
-        <CardTitle className="text-zinc-50 text-2xl font-bold">Welcome back</CardTitle>
-        <CardDescription className="text-zinc-400">
+        <CardTitle className="text-2xl font-bold">Welcome back</CardTitle>
+        <CardDescription>
           Sign in to your SyncByte account.
         </CardDescription>
       </CardHeader>
@@ -74,12 +74,11 @@ export function LoginForm() {
               name="email"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel className="text-zinc-300">Email</FormLabel>
+                  <FormLabel>Email</FormLabel>
                   <FormControl>
                     <Input
                       type="email"
                       placeholder="john@example.com"
-                      className="bg-zinc-800/60 border-zinc-700 text-zinc-50 placeholder:text-zinc-500"
                       {...field}
                     />
                   </FormControl>
@@ -94,10 +93,10 @@ export function LoginForm() {
               render={({ field }) => (
                 <FormItem>
                   <div className="flex items-center justify-between">
-                    <FormLabel className="text-zinc-300">Password</FormLabel>
+                    <FormLabel>Password</FormLabel>
                     <Link
                       href="/forgot-password"
-                      className="text-xs text-zinc-500 hover:text-zinc-300 transition-colors underline-offset-4 hover:underline"
+                      className="text-xs text-muted-foreground hover:text-foreground transition-colors underline-offset-4 hover:underline"
                     >
                       Forgot password?
                     </Link>
@@ -107,7 +106,7 @@ export function LoginForm() {
                       <Input
                         type={showPassword ? "text" : "password"}
                         placeholder="Your password"
-                        className="bg-zinc-800/60 border-zinc-700 text-zinc-50 placeholder:text-zinc-500 pr-10"
+                        className="pr-10"
                         {...field}
                       />
                       <Button
@@ -116,7 +115,7 @@ export function LoginForm() {
                         size="icon"
                         onClick={() => setShowPassword((v) => !v)}
                         aria-label={showPassword ? "Hide password" : "Show password"}
-                        className="absolute right-0 top-0 h-full w-10 text-zinc-500 hover:text-zinc-300 hover:bg-transparent"
+                        className="absolute right-0 top-0 h-full w-10 text-muted-foreground hover:text-foreground hover:bg-transparent"
                       >
                         {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
                       </Button>
@@ -128,7 +127,7 @@ export function LoginForm() {
             />
 
             {errorMessage && (
-              <Alert variant="destructive" className="border-red-500/30 bg-red-500/10 text-red-400">
+              <Alert variant="destructive">
                 <AlertCircle className="h-4 w-4" />
                 <AlertDescription>{errorMessage}</AlertDescription>
               </Alert>
@@ -137,7 +136,7 @@ export function LoginForm() {
             <Button
               type="submit"
               disabled={isPending}
-              className="w-full bg-white text-zinc-950 hover:bg-zinc-200 font-semibold"
+              className="w-full font-semibold"
             >
               {isPending ? (
                 <><Loader2 className="h-4 w-4 animate-spin" /> Signing in…</>
@@ -149,14 +148,14 @@ export function LoginForm() {
         </Form>
       </CardContent>
 
-      <Separator className="bg-zinc-800" />
+      <Separator />
 
       <CardFooter className="justify-center pt-5">
-        <p className="text-sm text-zinc-500">
+        <p className="text-sm text-muted-foreground">
           Don&apos;t have an account?{" "}
           <Link
             href="/signup"
-            className="text-zinc-300 hover:text-zinc-50 transition-colors underline-offset-4 hover:underline"
+            className="text-foreground hover:underline transition-colors underline-offset-4"
           >
             Create one
           </Link>

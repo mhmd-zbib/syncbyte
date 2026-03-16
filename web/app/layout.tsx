@@ -2,8 +2,6 @@ import type {Metadata} from "next";
 import {Geist, Geist_Mono} from "next/font/google";
 import {Providers} from "./providers";
 import "./globals.css";
-import {AppNavbar} from "@/components/layout/app-navbar";
-import {TooltipProvider} from "@/components/ui/tooltip";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -31,14 +29,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="dark">
+    <html lang="en" suppressHydrationWarning>
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
-        <Providers>
-          <AppNavbar/>
-          <TooltipProvider>{children}</TooltipProvider>
-        </Providers>
+        <Providers>{children}</Providers>
       </body>
     </html>
   );

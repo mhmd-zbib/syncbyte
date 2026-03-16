@@ -88,7 +88,7 @@ public class MediaController {
             summary = "Complete the multipart upload",
             description = "Instructs MinIO to assemble all uploaded parts into the final video object. " +
                     "All chunks must be acknowledged before calling this endpoint. " +
-                    "On success, the lesson's videoStatus is set to UPLOADED.",
+                    "On success, the lesson's videoStatus is set to UPLOADED and transcoding is triggered.",
             security = @SecurityRequirement(name = "bearerAuth")
     )
     public ResponseEntity<CompleteMultipartResponse> completeMultipart(
@@ -96,6 +96,18 @@ public class MediaController {
             @AuthenticatedUser User user
     ) {
         return ResponseEntity.ok(mediaService.completeMultipartUpload(request, user));
+    }
+
+    @GetMapping("/multipart/{uploadId}")
+    @Operation(
+            summary = "Get upload session status for resume",
+            security = @SecurityRequirement(name = "bearerAuth")
+    )
+    public ResponseEntity<UploadResumeResponse> getUploadStatus(
+            @PathVariable String uploadId,
+            @AuthenticatedUser User user
+    ) {
+        return ResponseEntity.ok(mediaService.getUploadStatus(uploadId, user));
     }
 
     @DeleteMapping("/multipart/{uploadId}")

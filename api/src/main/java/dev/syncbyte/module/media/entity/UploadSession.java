@@ -52,6 +52,14 @@ public class UploadSession {
     @Column(name = "status", nullable = false)
     private UploadStatus status;
 
+    /** Optional SHA-256 hex checksum supplied by the client at initiation. */
+    @Column(name = "checksum")
+    private String checksum;
+
+    /** Session expires 24 hours after creation; cleaned up by UploadSessionCleanupJob. */
+    @Column(name = "expires_at", nullable = false)
+    private Instant expiresAt;
+
     @Column(name = "created_at", nullable = false, updatable = false)
     private Instant createdAt;
 
