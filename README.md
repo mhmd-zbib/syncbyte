@@ -1,8 +1,8 @@
 # SyncByte
 
-SyncByte is a video streaming architecture showcase.
+SyncByte is a repository for showcasing this video streaming architecture, scaling it, and learning from it.
 
-This repository presents the architecture we use for ingesting video, processing it into adaptive formats, and serving it through a scalable streaming pipeline.
+This repository presents the architecture for ingesting video, processing it into adaptive formats, and serving it through later for a scalable streaming pipeline.
 
 ## Architecture overview
 
