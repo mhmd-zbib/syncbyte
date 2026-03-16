@@ -29,10 +29,7 @@ public class UploadSessionCleanupJob {
     private final VideoChunkRepository videoChunkRepository;
     private final MinioClient minioClient;
 
-    /**
-     * Runs every hour. Finds upload sessions that have passed their 24-hour expiry
-     * and are not in a terminal state, then cleans up their MinIO chunk objects and DB records.
-     */
+
     @Scheduled(fixedDelay = 3_600_000)
     @Transactional
     public void cleanExpiredSessions() {

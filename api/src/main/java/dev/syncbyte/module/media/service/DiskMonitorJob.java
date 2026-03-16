@@ -13,17 +13,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 
-/**
- * Monitors hot-disk utilisation every 5 minutes.
- *
- * <ul>
- *   <li>&ge; {@code diskWarningPct} (default 75 %) — WARN log; demote the LRU batch.</li>
- *   <li>&ge; {@code diskCriticalPct} (default 90 %) — ERROR log; pause new uploads;
- *       demote aggressively (largest files first).</li>
- * </ul>
- *
- * <p>Always maintains a buffer — never lets disk reach 100 %.
- */
+
 @Slf4j
 @Component
 @RequiredArgsConstructor
@@ -43,7 +33,6 @@ public class DiskMonitorJob {
         int usagePct = hotStorage.getDiskUsagePct();
 
         if (usagePct < storageProperties.getDiskWarningPct()) {
-            // All good — re-enable uploads if they were paused
             if (!storageHealth.isUploadsEnabled()) {
                 storageHealth.setUploadsEnabled(true);
                 log.info("Disk usage back to {} % — uploads re-enabled", usagePct);
@@ -62,14 +51,14 @@ public class DiskMonitorJob {
         }
     }
 
-    /** Demotes the largest HOT videos to recover space quickly. */
+
     private void demoteLargestFirst() {
         List<VideoStorageMeta> candidates = storageMetaRepo
                 .findByTierOrderByHotSizeBytesDesc(StorageTier.HOT, Pageable.ofSize(DEMOTION_BATCH));
         demoteBatch(candidates, "largest");
     }
 
-    /** Demotes the least-recently-accessed HOT videos. */
+
     private void demoteLruFirst() {
         List<VideoStorageMeta> candidates = storageMetaRepo
                 .findByTierOrderByLastAccessedAsc(StorageTier.HOT, Pageable.ofSize(DEMOTION_BATCH));

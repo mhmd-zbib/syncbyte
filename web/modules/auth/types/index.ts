@@ -20,5 +20,4 @@ export interface AuthResponse {
   isSubscribed: boolean;
 }
 
-// Alias kept for the login hook
 export type LoginRequest = LoginFormValues;

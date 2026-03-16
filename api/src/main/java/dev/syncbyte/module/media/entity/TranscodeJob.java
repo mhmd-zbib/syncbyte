@@ -7,16 +7,7 @@ import lombok.*;
 import java.time.Instant;
 import java.util.UUID;
 
-/**
- * Persistent job queue record for video transcoding.
- *
- * <p>State machine:
- * <pre>
- *   QUEUED → PROCESSING → COMPLETED
- *                      └→ FAILED (attemptCount < maxAttempts → scheduler re-queues)
- *                      └→ PERMANENTLY_FAILED (attemptCount >= maxAttempts)
- * </pre>
- */
+
 @Data
 @Builder
 @NoArgsConstructor
@@ -45,18 +36,18 @@ public class TranscodeJob {
     @Column(name = "status", nullable = false)
     private TranscodeJobStatus status;
 
-    /** Number of times a worker has claimed and attempted this job. */
+
     @Column(name = "attempt_count", nullable = false)
     private int attemptCount;
 
-    /** Maximum allowed attempts before the job is permanently failed. */
+
     @Column(name = "max_attempts", nullable = false)
     private int maxAttempts;
 
     @Column(name = "error_message", columnDefinition = "TEXT")
     private String errorMessage;
 
-    /** Timestamp when the current (or last) worker claimed the job. Used for stall detection. */
+
     @Column(name = "started_at")
     private Instant startedAt;
 
@@ -69,7 +60,7 @@ public class TranscodeJob {
     @Column(name = "updated_at", nullable = false)
     private Instant updatedAt;
 
-    /** Optimistic lock — prevents double-claim race conditions. */
+
     @Version
     private Long version;
 

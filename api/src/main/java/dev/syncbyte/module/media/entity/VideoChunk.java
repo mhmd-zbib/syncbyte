@@ -31,7 +31,7 @@ public class VideoChunk {
     @Column(name = "part_number", nullable = false)
     private int partNumber;
 
-    /** ETag returned by MinIO after the part is uploaded — populated via chunk-ack. */
+
     @Column(name = "etag")
     private String etag;
 

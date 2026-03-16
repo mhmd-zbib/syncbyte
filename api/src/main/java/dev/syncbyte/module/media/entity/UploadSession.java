@@ -22,7 +22,7 @@ public class UploadSession {
     @Column(name = "upload_id", nullable = false, unique = true)
     private String uploadId;
 
-    /** The lesson this upload is associated with. */
+
     @Column(name = "lesson_id", nullable = false)
     private UUID lessonId;
 
@@ -35,7 +35,7 @@ public class UploadSession {
     @Column(name = "filename", nullable = false)
     private String filename;
 
-    /** MIME type string, e.g. "video/mp4". */
+
     @Column(name = "content_type", nullable = false)
     private String contentType;
 
@@ -52,11 +52,11 @@ public class UploadSession {
     @Column(name = "status", nullable = false)
     private UploadStatus status;
 
-    /** Optional SHA-256 hex checksum supplied by the client at initiation. */
+
     @Column(name = "checksum")
     private String checksum;
 
-    /** Session expires 24 hours after creation; cleaned up by UploadSessionCleanupJob. */
+
     @Column(name = "expires_at", nullable = false)
     private Instant expiresAt;
 

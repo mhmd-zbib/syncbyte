@@ -50,10 +50,7 @@ public class CourseService {
         return new PagedResponse<>(page);
     }
 
-    /**
-     * Get search suggestions for autocomplete functionality
-     * Returns up to 10 courses matching the query, ordered by relevance and popularity
-     */
+
     @Transactional(readOnly = true)
     public List<CourseSuggestionResponse> getSearchSuggestions(String query) {
         if (query == null || query.trim().isEmpty()) {

@@ -13,21 +13,20 @@ import {
 } from "../apis/media.api";
 import { LESSONS_QUERY_KEY } from "./use-lessons";
 
-const CHUNK_SIZE = 10 * 1024 * 1024; // 10 MB
+const CHUNK_SIZE = 10 * 1024 * 1024; 
 const MAX_CONCURRENT = 3;
 const MAX_RETRIES = 3;
 
-// Persist upload session ID across page reloads (for resume)
 const sessionKey = (lessonId: string) => `sb_upload_${lessonId}`;
 
 interface UploadState {
   uploading: boolean;
-  /** 0–100 overall progress */
+
   progress: number;
   error: string | null;
 }
 
-/** Compute SHA-256 of the full file and return as hex string. */
+
 async function computeChecksum(file: File): Promise<string> {
   const buffer = await file.arrayBuffer();
   const hashBuffer = await crypto.subtle.digest("SHA-256", buffer);
@@ -36,7 +35,7 @@ async function computeChecksum(file: File): Promise<string> {
     .join("");
 }
 
-/** Sleep for `ms` milliseconds. */
+
 const sleep = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
 
 export function useVideoUpload(courseId: string) {
@@ -58,14 +57,11 @@ export function useVideoUpload(courseId: string) {
       let alreadyUploadedParts: Set<number> = new Set();
 
       try {
-        // ── 1. Compute checksum ────────────────────────────────────────
-        // Small files (< 200 MB) get full SHA-256; larger files skip to keep UI responsive
         let checksum: string | undefined;
         if (file.size < 200 * 1024 * 1024) {
           checksum = await computeChecksum(file);
         }
 
-        // ── 2. Resume check ───────────────────────────────────────────
         const savedUploadId = localStorage.getItem(sessionKey(lessonId));
         let objectKey!: string;
         let partSize!: number;
@@ -89,7 +85,6 @@ export function useVideoUpload(courseId: string) {
           }
         }
 
-        // ── 3. Initiate (if no resumable session) ─────────────────────
         if (!uploadId) {
           const session = await initiateMultipart({
             lessonId,
@@ -111,14 +106,12 @@ export function useVideoUpload(courseId: string) {
           (_, i) => i + 1
         ).filter((n) => !alreadyUploadedParts.has(n));
 
-        // Initialise progress counters (already-done chunks count as complete)
         const partProgress = new Array<number>(totalParts).fill(0);
         for (const n of alreadyUploadedParts) {
           const start = (n - 1) * partSize;
           partProgress[n - 1] = Math.min(partSize, file.size - start);
         }
 
-        // ── 4. Presign only pending parts ──────────────────────────────
         let presignedParts: { partNumber: number; url: string }[] = [];
         if (pendingPartNumbers.length > 0) {
           const { parts } = await presignParts({
@@ -129,7 +122,6 @@ export function useVideoUpload(courseId: string) {
           presignedParts = parts;
         }
 
-        // ── 5. Upload with parallel sliding window + retry backoff ─────
         const uploadPart = async (partNumber: number, url: string): Promise<void> => {
           for (let attempt = 1; attempt <= MAX_RETRIES + 1; attempt++) {
             if (abortedRef.current) return;
@@ -157,11 +149,10 @@ export function useVideoUpload(courseId: string) {
                 "";
 
               await ackChunk({ uploadId: uid, partNumber, etag });
-              return; // success
+              return; 
             } catch (err) {
               const isLast = attempt === MAX_RETRIES + 1;
               if (isLast) throw err;
-              // Exponential backoff: 1s, 2s, 4s
               const backoff = Math.pow(2, attempt - 1) * 1000;
               console.warn(
                 `Chunk ${partNumber} attempt ${attempt} failed, retrying in ${backoff}ms…`,
@@ -180,7 +171,6 @@ export function useVideoUpload(courseId: string) {
 
         if (abortedRef.current) return;
 
-        // ── 6. Complete ────────────────────────────────────────────────
         await completeMultipart({ uploadId: uid });
         localStorage.removeItem(sessionKey(lessonId));
 

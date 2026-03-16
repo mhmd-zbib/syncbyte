@@ -6,7 +6,7 @@
         <groupId>org.springframework.boot</groupId>
         <artifactId>spring-boot-starter-parent</artifactId>
         <version>4.0.3</version>
-        <relativePath/> <!-- lookup parent from repository -->
+        <relativePath/> 
     </parent>
     <groupId>dev.arize</groupId>
     <artifactId>syncbyte</artifactId>
@@ -107,7 +107,7 @@
             <version>8.5.7</version>
         </dependency>
 
-        <!-- Required by springdoc-openapi 2.8.0 KotlinDeprecatedPropertyCustomizer -->
+        
         <dependency>
             <groupId>org.jetbrains.kotlin</groupId>
             <artifactId>kotlin-reflect</artifactId>

@@ -14,7 +14,6 @@ export function CourseDetailClient({ course }: CourseDetailClientProps) {
   return (
     <div className="mx-auto max-w-7xl px-6 py-8">
       <div className="grid grid-cols-1 lg:grid-cols-[1fr_360px] gap-10">
-        {/* Main content */}
         <div>
           <Tabs defaultValue="overview">
             <TabsList className="mb-6 h-10 w-full justify-start rounded-xl border border-border bg-muted/40 p-1">
@@ -46,8 +45,6 @@ export function CourseDetailClient({ course }: CourseDetailClientProps) {
             </TabsContent>
           </Tabs>
         </div>
-
-        {/* Sidebar */}
         <div>
           <EnrollCard course={course} />
         </div>

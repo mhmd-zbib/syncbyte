@@ -105,7 +105,6 @@ export function LandingPage() {
   return (
     <>
       <div className="relative bg-background overflow-hidden">
-        {/* Dot grid background */}
         <div
           aria-hidden
           className="pointer-events-none absolute inset-0 opacity-[0.05] dark:opacity-[0.03] text-foreground"
@@ -114,13 +113,11 @@ export function LandingPage() {
             backgroundSize: "28px 28px",
           }}
         />
-        {/* Top glow */}
         <div aria-hidden className="pointer-events-none absolute inset-0 flex items-start justify-center pt-0">
           <div className="h-[600px] w-[900px] rounded-full bg-blue-500/8 blur-[140px]" />
         </div>
 
         <main className="relative mx-auto max-w-6xl px-6">
-          {/* ── Hero ──────────────────────────────────────────────── */}
           <section
             aria-labelledby="hero-heading"
             className="flex flex-col items-center text-center pt-32 pb-16 gap-8"
@@ -147,8 +144,6 @@ export function LandingPage() {
               Structured, expert-led courses for developers who want to go from beginner
               to production-ready — in any stack, at any pace.
             </p>
-
-            {/* Hero Search */}
             <form
               onSubmit={handleHeroSearch}
               className="w-full max-w-xl flex items-center gap-2"
@@ -180,8 +175,6 @@ export function LandingPage() {
                 </Link>
               ))}
             </div>
-
-            {/* Social proof */}
             <div className="flex items-center gap-3 text-sm text-muted-foreground">
               <div className="flex -space-x-2">
                 {["A", "B", "C", "D"].map((l) => (
@@ -198,8 +191,6 @@ export function LandingPage() {
               </span>
             </div>
           </section>
-
-          {/* ── Stats ─────────────────────────────────────────────── */}
           <section aria-label="Platform statistics" className="pb-20">
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
               {stats.map(({ icon: Icon, value, label }) => (
@@ -213,8 +204,6 @@ export function LandingPage() {
               ))}
             </div>
           </section>
-
-          {/* ── Category Browse ───────────────────────────────────── */}
           <section
             id="categories"
             aria-labelledby="categories-heading"
@@ -250,8 +239,6 @@ export function LandingPage() {
               ))}
             </div>
           </section>
-
-          {/* ── Features ──────────────────────────────────────────── */}
           <section
             id="features"
             aria-labelledby="features-heading"
@@ -289,8 +276,6 @@ export function LandingPage() {
               ))}
             </div>
           </section>
-
-          {/* ── Why SyncByte ──────────────────────────────────────── */}
           <section className="pb-24">
             <Card className="rounded-3xl overflow-hidden border-border/60">
               <CardContent className="p-0">
@@ -322,7 +307,6 @@ export function LandingPage() {
                       </Button>
                     </div>
                   </div>
-                  {/* Decorative panel */}
                   <div className="relative hidden md:flex items-center justify-center bg-gradient-to-br from-blue-500/8 via-indigo-500/5 to-violet-500/8 min-h-[280px] border-l border-border">
                     <div aria-hidden className="absolute inset-0">
                       <div className="absolute top-8 right-8 h-32 w-32 rounded-full bg-blue-500/10 blur-3xl" />
@@ -350,8 +334,6 @@ export function LandingPage() {
               </CardContent>
             </Card>
           </section>
-
-          {/* ── Instructor CTA ────────────────────────────────────── */}
           <section className="pb-24">
             <Card className="rounded-3xl overflow-hidden">
               <CardContent className="p-0">
@@ -405,8 +387,6 @@ export function LandingPage() {
               </CardContent>
             </Card>
           </section>
-
-          {/* ── Testimonials ──────────────────────────────────────── */}
           <section className="pb-24">
             <div className="flex flex-col gap-3 mb-10 text-center">
               <h2 className="text-3xl sm:text-4xl font-bold tracking-tight">
@@ -438,8 +418,6 @@ export function LandingPage() {
               ))}
             </div>
           </section>
-
-          {/* ── Bottom CTA ────────────────────────────────────────── */}
           <section className="pb-24">
             <Card className="relative rounded-3xl overflow-hidden px-8 py-20 flex flex-col items-center text-center gap-6 bg-gradient-to-br from-primary/5 via-primary/3 to-transparent">
               <div

@@ -25,9 +25,6 @@ export const useAuthStore = create<AuthState>()(
       isAuthenticated: false,
 
       setAuth: (response) => {
-        // Persist tokens in both places:
-        // 1. Zustand state (serialised into sb_auth via partialize below)
-        // 2. Dedicated localStorage keys (read by api-client interceptors)
         tokenStorage.setTokens(response.accessToken, response.refreshToken);
         set({
           accessToken: response.accessToken,
@@ -61,9 +58,6 @@ export const useAuthStore = create<AuthState>()(
         isSubscribed: state.isSubscribed,
         isAuthenticated: state.isAuthenticated,
       }),
-      // On page load: Zustand rehydrates from sb_auth → re-sync tokens
-      // back into the dedicated localStorage keys so api-client interceptors
-      // can read them without touching the store directly.
       onRehydrateStorage: () => (state) => {
         if (state?.accessToken && state?.refreshToken) {
           tokenStorage.setTokens(state.accessToken, state.refreshToken);

@@ -59,11 +59,7 @@ public interface CourseRepository extends JpaRepository<Course, UUID> {
             Pageable pageable
     );
 
-    /**
-     * Finds course suggestions based on search query
-     * Results are ordered by relevance (title match priority), then by popularity (enrolled count)
-     * Limits to top 10 suggestions for autocomplete performance
-     */
+
     @Query(value = """
             SELECT c FROM Course c
             WHERE c.status = :status

@@ -32,7 +32,7 @@ public class StreamController {
     private final MinioProperties minioProperties;
     private final LessonRepository lessonRepository;
 
-    /** Serves the HLS master manifest for a lesson. */
+
     @GetMapping("/{lessonId}/master.m3u8")
     @Operation(summary = "Get HLS master manifest")
     public ResponseEntity<byte[]> masterManifest(@PathVariable UUID lessonId) {
@@ -45,7 +45,7 @@ public class StreamController {
                 .body(content);
     }
 
-    /** Serves a quality-specific HLS manifest. */
+
     @GetMapping("/{lessonId}/{quality}/index.m3u8")
     @Operation(summary = "Get HLS quality manifest")
     public ResponseEntity<byte[]> qualityManifest(
@@ -60,7 +60,7 @@ public class StreamController {
                 .body(content);
     }
 
-    /** Redirects to a presigned GET URL for a TS segment. */
+
     @GetMapping("/{lessonId}/{quality}/{segment}")
     @Operation(summary = "Get HLS segment (redirect to storage)")
     public ResponseEntity<Void> segment(

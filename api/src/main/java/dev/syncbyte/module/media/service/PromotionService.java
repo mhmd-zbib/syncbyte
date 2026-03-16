@@ -16,14 +16,7 @@ import org.springframework.stereotype.Service;
 import java.io.InputStream;
 import java.util.UUID;
 
-/**
- * Asynchronously restores HLS content from cold (MinIO) to hot (local SSD)
- * when a demoted video receives a playback request.
- *
- * <p>While promotion is in progress the viewer is served from MinIO via presigned redirect
- * (latency is acceptable). Once promotion completes, all subsequent requests are served
- * from the local SSD.
- */
+
 @Slf4j
 @Service
 @RequiredArgsConstructor
@@ -34,10 +27,7 @@ public class PromotionService {
     private final HotStorageService hotStorage;
     private final VideoStorageMetaRepository storageMetaRepo;
 
-    /**
-     * Triggers async promotion. Safe to call multiple times — returns immediately
-     * if a promotion is already in progress for this lesson.
-     */
+
     public void promoteIfNeeded(UUID lessonId) {
         storageMetaRepo.findByLessonId(lessonId).ifPresent(meta -> {
             if (meta.getTier() == StorageTier.HOT) return;
@@ -52,7 +42,6 @@ public class PromotionService {
     void doPromote(UUID metaId, UUID lessonId, String hlsBase) {
         log.info("Promoting lesson {} from cold to hot (hlsBase={})", lessonId, hlsBase);
         try {
-            // List all objects under the HLS base prefix in MinIO
             Iterable<Result<Item>> objects = minioClient.listObjects(
                     io.minio.ListObjectsArgs.builder()
                             .bucket(minioProperties.getBucket())
@@ -66,7 +55,6 @@ public class PromotionService {
                 if (item.isDir()) continue;
 
                 String objectKey = item.objectName();
-                // relative path inside the lesson hot dir: strip the hlsBase prefix + "/"
                 String relPath = objectKey.substring((hlsBase + "/").length());
 
                 try (InputStream is = minioClient.getObject(

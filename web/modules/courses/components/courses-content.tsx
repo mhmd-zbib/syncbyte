@@ -14,7 +14,6 @@ export function CoursesContent() {
 
   return (
     <div className="flex flex-col gap-8">
-      {/* Page header */}
       <div className="space-y-1.5">
         {hasSearch ? (
           <>

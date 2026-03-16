@@ -11,15 +11,15 @@ import org.springframework.stereotype.Component;
 @Setter
 public class StorageProperties {
 
-    /** Root directory for hot (SSD) HLS storage. Override to /opt/syncbyte/hot in production. */
+
     private String hotPath = "./data/hot";
 
-    /** Videos not accessed for this many days are candidates for demotion to cold. */
+
     private int demotionDays = 30;
 
-    /** Disk usage % above which demotion kicks in automatically. */
+
     private int diskWarningPct = 75;
 
-    /** Disk usage % above which uploads are paused and aggressive demotion starts. */
+
     private int diskCriticalPct = 90;
 }

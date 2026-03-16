@@ -17,11 +17,11 @@ public interface TranscodeJobRepository extends JpaRepository<TranscodeJob, UUID
 
     List<TranscodeJob> findByStatusOrderByCreatedAtAsc(TranscodeJobStatus status, Pageable pageable);
 
-    /** Jobs stuck in PROCESSING whose worker likely crashed. */
+
     @Query("SELECT j FROM TranscodeJob j WHERE j.status = 'PROCESSING' AND j.startedAt < :cutoff")
     List<TranscodeJob> findStalledJobs(@Param("cutoff") Instant cutoff);
 
-    /** FAILED jobs that still have remaining attempts. */
+
     @Query("SELECT j FROM TranscodeJob j WHERE j.status = 'FAILED' AND j.attemptCount < j.maxAttempts")
     List<TranscodeJob> findRetryableJobs();
 }

@@ -30,28 +30,13 @@ import java.util.*;
 import java.util.concurrent.TimeUnit;
 import java.util.stream.Collectors;
 
-/**
- * Chunked video upload service.
- *
- * <p>Uses a compose-based multipart strategy compatible with MinIO SDK 8.5.7:
- * <ol>
- *   <li>Each chunk is uploaded as a separate MinIO object via a presigned PUT URL.</li>
- *   <li>After all chunks are acknowledged, {@code composeObject} assembles them into the final video.</li>
- *   <li>Chunk objects are deleted after composition (or on abort).</li>
- * </ol>
- *
- * <p>Object layout inside the {@code syncbyte} bucket:
- * <pre>
- *   courses/{courseId}/lessons/{lessonId}/{filename}           <- final assembled video
- *   courses/{courseId}/lessons/{lessonId}/.chunks/{uploadId}/part_{n}  <- temporary chunks
- * </pre>
- */
+
 @Slf4j
 @Service
 @RequiredArgsConstructor
 public class MediaService {
 
-    private static final long PART_SIZE = 10L * 1024 * 1024; // 10 MB per chunk
+    private static final long PART_SIZE = 10L * 1024 * 1024; 
 
     private final MinioClient minioClient;
     private final MinioProperties minioProperties;
@@ -61,9 +46,6 @@ public class MediaService {
     private final UploadSessionMapper uploadSessionMapper;
     private final TranscodeService transcodeService;
 
-    // -----------------------------------------------------------------------
-    // Legacy single-presign (backwards compatible)
-    // -----------------------------------------------------------------------
 
     @Transactional
     public PresignResponse presignVideoUpload(PresignRequest request, User user) {
@@ -77,14 +59,8 @@ public class MediaService {
         return new PresignResponse(url, objectKey, minioProperties.getPresignExpirySeconds());
     }
 
-    // -----------------------------------------------------------------------
-    // Multipart — Step 1: initiate
-    // -----------------------------------------------------------------------
 
-    /**
-     * Creates the upload session in the database and pre-allocates VideoChunk records.
-     * No MinIO API call is made here — MinIO is only contacted when presigning part URLs.
-     */
+
     @Transactional
     public StartMultipartResponse initiateMultipartUpload(StartMultipartRequest request, User user) {
         Lesson lesson = findLessonWithOwnerCheck(request.lessonId(), user);
@@ -109,21 +85,14 @@ public class MediaService {
         }
         videoChunkRepository.saveAll(chunks);
 
-        // Mark lesson as uploading
         lesson.setVideoStatus(VideoStatus.UPLOADING);
         lessonRepository.save(lesson);
 
         return new StartMultipartResponse(uploadId, objectKey, PART_SIZE, totalParts);
     }
 
-    // -----------------------------------------------------------------------
-    // Multipart — Step 2: presign parts
-    // -----------------------------------------------------------------------
 
-    /**
-     * Generates a presigned PUT URL for each requested part.
-     * Each part is a separate MinIO object stored under the {@code .chunks/} prefix.
-     */
+
     @Transactional(readOnly = true)
     public PresignPartsResponse presignParts(PresignPartsRequest request, User user) {
         UploadSession session = findSessionWithOwnerCheck(request.uploadId(), user);
@@ -139,9 +108,6 @@ public class MediaService {
         return new PresignPartsResponse(parts);
     }
 
-    // -----------------------------------------------------------------------
-    // Multipart — Step 3: acknowledge each uploaded chunk
-    // -----------------------------------------------------------------------
 
     @Transactional
     public ChunkAckResponse ackChunk(ChunkAckRequest request, User user) {
@@ -168,15 +134,8 @@ public class MediaService {
         return new ChunkAckResponse(request.partNumber(), uploaded, total, uploaded == total);
     }
 
-    // -----------------------------------------------------------------------
-    // Multipart — Step 4: compose and complete
-    // -----------------------------------------------------------------------
 
-    /**
-     * Assembles all uploaded chunks into the final video object using MinIO's
-     * {@code composeObject} API, then removes the temporary chunk objects.
-     * After assembly, kicks off async FFmpeg transcoding.
-     */
+
     @Transactional
     public CompleteMultipartResponse completeMultipartUpload(CompleteMultipartRequest request, User user) {
         UploadSession session = findSessionWithOwnerCheck(request.uploadId(), user);
@@ -190,7 +149,6 @@ public class MediaService {
                     HttpStatus.BAD_REQUEST);
         }
 
-        // Build compose sources in ascending part order
         List<ComposeSource> sources = chunks.stream()
                 .map(c -> ComposeSource.builder()
                         .bucket(session.getBucket())
@@ -213,7 +171,6 @@ public class MediaService {
                     HttpStatus.INTERNAL_SERVER_ERROR);
         }
 
-        // Verify assembled object size matches declared total size
         try {
             StatObjectResponse stat = minioClient.statObject(
                     StatObjectArgs.builder()
@@ -235,28 +192,22 @@ public class MediaService {
             log.warn("Could not stat assembled object for upload {}: {}", session.getUploadId(), e.getMessage());
         }
 
-        // Remove temporary chunk objects
         removeChunkObjects(session, chunks);
 
         session.setStatus(UploadStatus.COMPLETED);
         uploadSessionRepository.save(session);
 
-        // Update lesson
         Lesson lesson = lessonRepository.findByIdWithCourse(session.getLessonId())
                 .orElseThrow(() -> new AppException("Lesson not found", HttpStatus.NOT_FOUND));
         lesson.setVideoKey(session.getObjectKey());
         lesson.setVideoStatus(VideoStatus.UPLOADED);
         lessonRepository.save(lesson);
 
-        // Enqueue transcoding job — worker picks it up asynchronously
         transcodeService.queueJob(lesson.getId(), lesson.getCourse().getId(), session.getObjectKey());
 
         return new CompleteMultipartResponse(session.getObjectKey(), null);
     }
 
-    // -----------------------------------------------------------------------
-    // Multipart — abort
-    // -----------------------------------------------------------------------
 
     @Transactional
     public void abortMultipartUpload(String uploadId, User user) {
@@ -270,9 +221,6 @@ public class MediaService {
         videoChunkRepository.deleteByUploadId(uploadId);
     }
 
-    // -----------------------------------------------------------------------
-    // Upload session status / resume
-    // -----------------------------------------------------------------------
 
     @Transactional(readOnly = true)
     public UploadResumeResponse getUploadStatus(String uploadId, User user) {
@@ -294,9 +242,6 @@ public class MediaService {
         );
     }
 
-    // -----------------------------------------------------------------------
-    // Private helpers
-    // -----------------------------------------------------------------------
 
     private Lesson findLessonWithOwnerCheck(UUID lessonId, User user) {
         Lesson lesson = lessonRepository.findByIdWithCourse(lessonId)
@@ -322,19 +267,13 @@ public class MediaService {
         return session;
     }
 
-    /**
-     * Final video object key: {@code courses/{courseId}/lessons/{lessonId}/{sanitizedFilename}}
-     */
+
     private String buildFinalObjectKey(UUID courseId, UUID lessonId, String filename) {
         return "courses/%s/lessons/%s/%s".formatted(courseId, lessonId, sanitize(filename));
     }
 
-    /**
-     * Temporary chunk key: {@code courses/{courseId}/lessons/{lessonId}/.chunks/{uploadId}/part_{n}}
-     * Derived from the final object key so no extra state needs to be stored.
-     */
+
     private String buildChunkKey(String finalObjectKey, String uploadId, int partNumber) {
-        // finalObjectKey ends with "/{filename}" — strip the filename to get the directory
         String dir = finalObjectKey.substring(0, finalObjectKey.lastIndexOf('/') + 1);
         return dir + ".chunks/" + uploadId + "/part_" + partNumber;
     }
@@ -355,10 +294,7 @@ public class MediaService {
         }
     }
 
-    /**
-     * Best-effort removal of temporary chunk objects.
-     * Errors are logged but do not fail the overall operation.
-     */
+
     private void removeChunkObjects(UploadSession session, List<VideoChunk> chunks) {
         List<DeleteObject> toDelete = chunks.stream()
                 .map(c -> new DeleteObject(

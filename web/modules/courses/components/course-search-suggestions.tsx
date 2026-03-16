@@ -21,7 +21,6 @@ function formatEnrolled(count: number): string {
   return String(count);
 }
 
-// ── Suggestion item ───────────────────────────────────────────────────────────
 
 interface SuggestionItemProps {
   suggestion: CourseSuggestion;
@@ -43,7 +42,6 @@ function SuggestionItem({ suggestion, onClose }: SuggestionItemProps) {
       onClick={onClose}
       className="flex items-center gap-3 px-3 py-2 rounded-md hover:bg-accent transition-colors group"
     >
-      {/* Thumbnail */}
       <div className="relative h-10 w-16 shrink-0 rounded overflow-hidden bg-muted">
         {suggestion.thumbnailUrl ? (
           <Image
@@ -59,8 +57,6 @@ function SuggestionItem({ suggestion, onClose }: SuggestionItemProps) {
           </div>
         )}
       </div>
-
-      {/* Info */}
       <div className="flex flex-col min-w-0 flex-1 gap-0.5">
         <span className="text-xs font-medium text-foreground line-clamp-1">
           {suggestion.title}
@@ -84,7 +80,6 @@ function SuggestionItem({ suggestion, onClose }: SuggestionItemProps) {
   );
 }
 
-// ── Skeleton rows ─────────────────────────────────────────────────────────────
 
 function SuggestionSkeleton() {
   return (
@@ -102,7 +97,6 @@ function SuggestionSkeleton() {
   );
 }
 
-// ── Main component ────────────────────────────────────────────────────────────
 
 export interface CourseSearchSuggestionsProps {
   query: string;
@@ -119,7 +113,6 @@ export function CourseSearchSuggestions({
 
   return (
     <>
-      {/* Backdrop — closes dropdown on outside click */}
       <div className="fixed inset-0 z-40" onClick={onClose} />
 
       <div className="absolute top-full left-0 right-0 mt-1 z-50 rounded-lg border border-border bg-popover shadow-xl overflow-hidden">

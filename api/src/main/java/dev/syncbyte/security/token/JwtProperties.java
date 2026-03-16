@@ -18,10 +18,10 @@ public class JwtProperties {
     private String secret;
 
     @Min(value = 60000, message = "Access token expiration must be at least 1 minute")
-    private long accessTokenExpiration = 900000; // 15 minutes
+    private long accessTokenExpiration = 900000; 
 
     @Min(value = 3600000, message = "Refresh token expiration must be at least 1 hour")
-    private long refreshTokenExpiration = 604800000; // 7 days
+    private long refreshTokenExpiration = 604800000; 
 
     private String issuer = "arize";
 }

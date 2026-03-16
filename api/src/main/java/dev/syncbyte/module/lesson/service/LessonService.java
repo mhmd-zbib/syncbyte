@@ -93,7 +93,6 @@ public class LessonService {
         return lessonMapper.toLessonResponse(lessonRepository.save(lesson));
     }
 
-    // Called from MediaService after generating presigned URL — saves objectKey so backend knows what was uploaded
     @Transactional
     public void saveVideoKey(UUID lessonId, String videoKey) {
         Lesson lesson = lessonRepository.findById(lessonId)

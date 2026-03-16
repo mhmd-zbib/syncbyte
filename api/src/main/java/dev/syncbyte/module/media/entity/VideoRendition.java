@@ -7,12 +7,7 @@ import lombok.*;
 import java.time.Instant;
 import java.util.UUID;
 
-/**
- * Tracks the transcoding status of a single quality rendition for a lesson.
- * One record per quality level: "audio", "360p", "480p", "720p", "1080p".
- * Updated progressively as each rendition completes, enabling adaptive playback
- * before all qualities are ready.
- */
+
 @Data
 @Builder
 @NoArgsConstructor
@@ -31,7 +26,7 @@ public class VideoRendition {
     @Column(name = "lesson_id", nullable = false)
     private UUID lessonId;
 
-    /** Quality label: "audio", "360p", "480p", "720p", "1080p". */
+
     @Column(name = "quality", nullable = false, length = 10)
     private String quality;
 
@@ -39,7 +34,7 @@ public class VideoRendition {
     @Column(name = "status", nullable = false)
     private RenditionStatus status;
 
-    /** MinIO path to this rendition's HLS manifest, e.g. courses/.../hls/360p/index.m3u8 */
+
     @Column(name = "manifest_key")
     private String manifestKey;
 

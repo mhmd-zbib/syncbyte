@@ -66,7 +66,6 @@ export function EnrollCard({ course }: EnrollCardProps) {
   return (
     <div className="sticky top-[80px]">
       <Card className="shadow-xl border-border/60 overflow-hidden rounded-2xl">
-        {/* Thumbnail preview */}
         {course.thumbnailUrl && (
           <div className="relative aspect-video bg-muted overflow-hidden">
             <Image
@@ -89,7 +88,6 @@ export function EnrollCard({ course }: EnrollCardProps) {
         )}
 
         <CardContent className="p-5 space-y-5">
-          {/* Price */}
           <div className="text-center pt-1">
             <p className="text-3xl font-bold tracking-tight">Free</p>
             <p className="text-xs text-muted-foreground mt-0.5">No credit card required</p>
@@ -104,8 +102,6 @@ export function EnrollCard({ course }: EnrollCardProps) {
           </p>
 
           <Separator />
-
-          {/* Course includes */}
           <div>
             <p className="text-sm font-semibold mb-3">This course includes:</p>
             <ul className="space-y-2.5">
@@ -123,8 +119,6 @@ export function EnrollCard({ course }: EnrollCardProps) {
           </div>
 
           <Separator />
-
-          {/* Share */}
           <Button
             variant="ghost"
             size="sm"

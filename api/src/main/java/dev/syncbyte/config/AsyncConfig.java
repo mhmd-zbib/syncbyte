@@ -24,7 +24,7 @@ public class AsyncConfig {
         return executor;
     }
 
-    /** Small pool for async cold→hot promotion — I/O bound, not CPU bound. */
+
     @Bean("promotionExecutor")
     public Executor promotionExecutor() {
         ThreadPoolTaskExecutor executor = new ThreadPoolTaskExecutor();

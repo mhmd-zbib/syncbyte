@@ -59,9 +59,7 @@ export function CourseHero({ course }: CourseHeroProps) {
     <div className="bg-zinc-900 dark:bg-zinc-950 border-b border-zinc-800">
       <div className="mx-auto max-w-7xl px-6 py-10 lg:py-14">
         <div className="grid grid-cols-1 lg:grid-cols-[1fr_340px] gap-10 items-start">
-          {/* Left: Course info */}
           <div className="space-y-5">
-            {/* Breadcrumb */}
             <nav className="flex items-center gap-1.5 text-xs text-zinc-400">
               <Link href="/courses" className="hover:text-zinc-200 transition-colors">
                 Courses
@@ -88,8 +86,6 @@ export function CourseHero({ course }: CourseHeroProps) {
                 {course.description}
               </p>
             )}
-
-            {/* Rating row */}
             {(course.averageRating ?? 0) > 0 && (
               <div className="flex items-center gap-2">
                 <Badge className="bg-amber-500/20 text-amber-400 border-amber-500/30 text-xs font-bold px-2">
@@ -106,8 +102,6 @@ export function CourseHero({ course }: CourseHeroProps) {
                 </span>
               </div>
             )}
-
-            {/* Meta stats row */}
             <div className="flex flex-wrap items-center gap-4 text-sm">
               {(course.averageRating ?? 0) === 0 && (
                 <span className="flex items-center gap-1 text-zinc-300">
@@ -138,8 +132,6 @@ export function CourseHero({ course }: CourseHeroProps) {
                 </span>
               )}
             </div>
-
-            {/* Instructor */}
             <div className="flex items-center gap-2.5">
               <Avatar className="h-8 w-8">
                 <AvatarImage src={course.instructor.avatarUrl ?? undefined} alt={instructorName} />
@@ -156,8 +148,6 @@ export function CourseHero({ course }: CourseHeroProps) {
               <BadgeCheck className="h-4 w-4 text-blue-400 ml-0.5" />
             </div>
           </div>
-
-          {/* Right: Thumbnail (desktop only, mobile shows below in EnrollCard) */}
           {course.thumbnailUrl && (
             <div className="hidden lg:block">
               <div className="relative aspect-video rounded-xl overflow-hidden border border-zinc-700 shadow-2xl">

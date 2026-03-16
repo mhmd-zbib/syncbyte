@@ -3,10 +3,7 @@ package dev.syncbyte.module.course.dto;
 import lombok.Builder;
 import lombok.Getter;
 
-/**
- * DTO for course search suggestions/autocomplete results
- * Returns minimal data optimized for fast suggestions
- */
+
 @Getter
 @Builder
 public class CourseSuggestionResponse {

@@ -22,8 +22,6 @@ export function CreateCoursePage() {
   return (
     <div className="min-h-screen bg-background pt-14">
       <Separator />
-
-      {/* Header */}
       <div className="border-b border-border">
         <div className="mx-auto max-w-3xl px-6 py-5 flex items-center gap-3">
           <Button asChild variant="ghost" size="sm" className="-ml-2">

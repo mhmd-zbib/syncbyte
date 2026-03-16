@@ -7,17 +7,7 @@ import lombok.*;
 import java.time.Instant;
 import java.util.UUID;
 
-/**
- * Tracks the storage tier and access pattern of a lesson's HLS content.
- *
- * <ul>
- *   <li>HOT  — segments live on local SSD, served directly.</li>
- *   <li>COLD — segments are in MinIO; served via redirect. Promotion copies them back.</li>
- * </ul>
- *
- * <p>{@code lastAccessed} is updated on every master manifest request and drives
- * the LRU demotion scheduler.
- */
+
 @Data
 @Builder
 @NoArgsConstructor
@@ -36,7 +26,7 @@ public class VideoStorageMeta {
     @Column(name = "lesson_id", nullable = false, unique = true)
     private UUID lessonId;
 
-    /** Path of the HLS content in MinIO, e.g. {@code courses/{c}/lessons/{l}/hls}. */
+
     @Column(name = "hls_base_key", nullable = false)
     private String hlsBaseKey;
 
@@ -44,15 +34,15 @@ public class VideoStorageMeta {
     @Column(name = "tier", nullable = false)
     private StorageTier tier;
 
-    /** Total bytes occupied on hot SSD. 0 when tier is COLD. */
+
     @Column(name = "hot_size_bytes", nullable = false)
     private long hotSizeBytes;
 
-    /** Set to true while async promotion from cold to hot is in progress. */
+
     @Column(name = "promotion_pending", nullable = false)
     private boolean promotionPending;
 
-    /** Last time a playback session requested the master manifest for this lesson. */
+
     @Column(name = "last_accessed")
     private Instant lastAccessed;
 

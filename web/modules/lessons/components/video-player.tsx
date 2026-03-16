@@ -60,7 +60,6 @@ export function VideoPlayer({ lessonId }: VideoPlayerProps) {
         hlsRef.current = null;
       };
     } else if (video.canPlayType("application/vnd.apple.mpegurl")) {
-      // Safari: native HLS support
       video.src = streamUrl;
       video.addEventListener("loadedmetadata", () => setIsLoading(false));
       video.addEventListener("error", () => {
@@ -100,8 +99,6 @@ export function VideoPlayer({ lessonId }: VideoPlayerProps) {
         className="w-full h-full"
         playsInline
       />
-
-      {/* Quality selector */}
       {levels.length > 1 && !error && !isLoading && (
         <div className="absolute top-2 right-2 z-10">
           <select

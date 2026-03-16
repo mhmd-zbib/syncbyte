@@ -19,7 +19,7 @@ public record StartMultipartRequest(
         @Positive(message = "File size must be positive")
         long size,
 
-        /** Optional SHA-256 hex checksum for upload integrity verification. */
+
         String checksum
 ) {
 }

@@ -14,31 +14,16 @@ import java.time.Duration;
 import java.time.Instant;
 import java.util.List;
 
-/**
- * DB-backed job scheduler for the transcoding pipeline.
- *
- * <p>Runs every 30 seconds and performs three actions in order:
- * <ol>
- *   <li><b>Stall detection</b> — re-queues PROCESSING jobs whose worker went silent
- *       (JVM crash, OOM, etc.) for more than {@value #STALL_MINUTES} minutes.</li>
- *   <li><b>Retry scheduling</b> — re-queues FAILED jobs that still have remaining attempts.</li>
- *   <li><b>Dispatch</b> — atomically claims QUEUED jobs and submits them to
- *       {@link TranscodeService#processJob(java.util.UUID)} via the async thread pool.</li>
- * </ol>
- *
- * <p>Each action runs in its own transaction to keep lock scope tight.
- * The {@code @Version} field on {@link TranscodeJob} prevents double-dispatch in case
- * two scheduler threads ever race (e.g. during rolling restarts).
- */
+
 @Slf4j
 @Component
 @RequiredArgsConstructor
 public class TranscodeJobScheduler {
 
-    /** Jobs stuck in PROCESSING longer than this are assumed to have lost their worker. */
+
     private static final int STALL_MINUTES = 30;
 
-    /** Max jobs to dispatch per tick — bounded by the transcodeExecutor queue capacity. */
+
     private static final int DISPATCH_BATCH = 5;
 
     private final TranscodeJobRepository jobRepository;
@@ -51,9 +36,6 @@ public class TranscodeJobScheduler {
         dispatchQueuedJobs();
     }
 
-    // -----------------------------------------------------------------------
-    // Stall detection
-    // -----------------------------------------------------------------------
 
     @Transactional
     void requeueStalledJobs() {
@@ -71,9 +53,6 @@ public class TranscodeJobScheduler {
         }
     }
 
-    // -----------------------------------------------------------------------
-    // Retry scheduling
-    // -----------------------------------------------------------------------
 
     @Transactional
     void requeueFailedJobs() {
@@ -89,16 +68,8 @@ public class TranscodeJobScheduler {
         }
     }
 
-    // -----------------------------------------------------------------------
-    // Dispatch
-    // -----------------------------------------------------------------------
 
-    /**
-     * Atomically claims QUEUED jobs (marking them PROCESSING + incrementing attemptCount)
-     * and then hands each one to the async transcodeExecutor thread pool.
-     * Claiming before dispatching prevents duplicate processing even if the scheduler
-     * runs again before the worker thread starts.
-     */
+
     @Transactional
     void dispatchQueuedJobs() {
         List<TranscodeJob> queued = jobRepository.findByStatusOrderByCreatedAtAsc(
@@ -111,7 +82,6 @@ public class TranscodeJobScheduler {
             job.setStartedAt(Instant.now());
             job.setAttemptCount(job.getAttemptCount() + 1);
             jobRepository.save(job);
-            // processJob is @Async — submits to transcodeExecutor and returns immediately
             transcodeService.processJob(job.getId());
             log.info("  Dispatched job {} for lesson {} (attempt {})",
                     job.getId(), job.getLessonId(), job.getAttemptCount());

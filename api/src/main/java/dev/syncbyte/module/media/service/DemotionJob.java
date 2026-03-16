@@ -14,15 +14,7 @@ import java.time.Instant;
 import java.time.temporal.ChronoUnit;
 import java.util.List;
 
-/**
- * Scheduled job that moves HLS content for idle videos from hot (SSD) to cold (MinIO)
- * based on {@code storage.demotion-days}.
- *
- * <p>Demotion simply removes the local SSD files — the MinIO copy is the source of truth
- * and was never touched. No data is lost; promotion can restore the files on demand.
- *
- * <p>Runs hourly at a fixed delay so it can never overlap with itself.
- */
+
 @Slf4j
 @Component
 @RequiredArgsConstructor
@@ -49,7 +41,7 @@ public class DemotionJob {
         }
     }
 
-    /** Removes hot files for a lesson and marks the metadata as COLD. */
+
     public void demote(VideoStorageMeta meta) {
         long freed = hotStorage.delete(meta.getLessonId());
         meta.setTier(StorageTier.COLD);

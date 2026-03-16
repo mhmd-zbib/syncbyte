@@ -80,8 +80,6 @@ export function DashboardPage() {
   return (
     <div className="min-h-screen bg-background pt-14">
       <Separator />
-
-      {/* Hero welcome */}
       <div className="bg-gradient-to-r from-primary/5 via-primary/3 to-transparent border-b border-border">
         <div className="mx-auto max-w-7xl px-6 py-10">
           <div className="flex items-start justify-between gap-6">
@@ -103,8 +101,6 @@ export function DashboardPage() {
               </Link>
             </Button>
           </div>
-
-          {/* Stats bar */}
           <div className="grid grid-cols-3 sm:grid-cols-3 gap-4 mt-8">
             {[
               { icon: BookOpen, value: "0", label: "Courses enrolled", color: "text-blue-500" },
@@ -128,7 +124,6 @@ export function DashboardPage() {
       </div>
 
       <div className="mx-auto max-w-7xl px-6 py-8 space-y-10">
-        {/* My courses — empty state */}
         <section className="space-y-4">
           <div className="flex items-center justify-between">
             <h2 className="text-base font-semibold">In progress</h2>
@@ -163,8 +158,6 @@ export function DashboardPage() {
             </CardContent>
           </Card>
         </section>
-
-        {/* Learning paths */}
         <section className="space-y-4">
           <div className="flex items-center justify-between">
             <div>
@@ -203,8 +196,6 @@ export function DashboardPage() {
             ))}
           </div>
         </section>
-
-        {/* Quick access */}
         <section className="space-y-4">
           <h2 className="text-base font-semibold">Quick access</h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">

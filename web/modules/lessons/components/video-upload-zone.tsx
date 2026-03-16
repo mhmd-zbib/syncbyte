@@ -67,7 +67,6 @@ export function VideoUploadZone({
           onChange={(e) => {
             const file = e.target.files?.[0];
             if (file) handleFile(file);
-            // Reset so the same file can be re-selected after an error
             e.target.value = "";
           }}
         />

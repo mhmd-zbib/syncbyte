@@ -11,7 +11,6 @@ import { Separator } from "@/components/ui/separator";
 import { cn } from "@/lib/utils";
 import type { Course } from "../types";
 
-// ── Helpers ──────────────────────────────────────────────────────────────────
 
 const CATEGORY_LABELS: Record<string, string> = {
   "web-dev": "Web Dev",
@@ -59,7 +58,6 @@ function formatEnrolled(count: number): string {
   return String(count);
 }
 
-// ── Component ─────────────────────────────────────────────────────────────────
 
 interface CourseCardProps {
   course: Course;
@@ -82,12 +80,9 @@ export function CourseCard({ course }: CourseCardProps) {
       className="group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-2xl block"
     >
       <Card className="relative gap-0 rounded-2xl overflow-hidden p-0 hover:shadow-xl transition-all duration-200 h-full">
-        {/* ── Level accent line ── */}
         <div
           className={cn("h-[2px] w-full bg-gradient-to-r", levelMeta.accentClass)}
         />
-
-        {/* ── Thumbnail ── */}
         <div className="relative aspect-video bg-muted overflow-hidden shrink-0">
           {course.thumbnailUrl && !imgError ? (
             <Image
@@ -102,8 +97,6 @@ export function CourseCard({ course }: CourseCardProps) {
               <BookOpen className="h-9 w-9 text-muted-foreground/40" />
             </div>
           )}
-
-          {/* Rating badge */}
           {hasRating && (
             <div className="absolute top-2.5 right-2.5 flex items-center gap-1 rounded-full bg-background/80 backdrop-blur-sm border border-border px-2 py-0.5">
               <Star className="h-2.5 w-2.5 fill-amber-400 text-amber-400" />
@@ -121,8 +114,6 @@ export function CourseCard({ course }: CourseCardProps) {
               )}
             </div>
           )}
-
-          {/* Category badge */}
           {categoryLabel && (
             <div className="absolute bottom-2.5 left-2.5">
               <Badge
@@ -134,10 +125,7 @@ export function CourseCard({ course }: CourseCardProps) {
             </div>
           )}
         </div>
-
-        {/* ── Body ── */}
         <CardContent className="flex flex-col flex-1 px-4 pt-4 pb-0 gap-3">
-          {/* Level indicator */}
           <div className="flex items-center gap-1.5">
             <span className={cn("h-1.5 w-1.5 rounded-full", levelMeta.dotClass)} />
             <span
@@ -149,20 +137,14 @@ export function CourseCard({ course }: CourseCardProps) {
               {levelMeta.label}
             </span>
           </div>
-
-          {/* Title */}
           <h3 className="text-sm font-semibold leading-snug line-clamp-2 group-hover:text-foreground transition-colors">
             {course.title}
           </h3>
-
-          {/* Description */}
           {course.description && (
             <p className="text-xs text-muted-foreground leading-relaxed line-clamp-2 flex-1">
               {course.description}
             </p>
           )}
-
-          {/* Instructor */}
           <div className="flex items-center gap-2">
             <Avatar className="h-5 w-5 shrink-0">
               <AvatarImage
@@ -176,12 +158,9 @@ export function CourseCard({ course }: CourseCardProps) {
             <span className="text-xs text-muted-foreground truncate">{instructorName}</span>
           </div>
         </CardContent>
-
-        {/* ── Footer ── */}
         <CardFooter className="px-4 pt-3 pb-4 flex flex-col gap-3 mt-auto">
           <Separator />
           <div className="flex items-center justify-between w-full">
-            {/* Meta stats */}
             <div className="flex items-center gap-3 text-muted-foreground">
               {course.lessonCount != null && (
                 <span className="flex items-center gap-1 text-[11px]">
@@ -200,8 +179,6 @@ export function CourseCard({ course }: CourseCardProps) {
                 {formatEnrolled(course.enrolledCount)}
               </span>
             </div>
-
-            {/* CTA */}
             <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-primary transition-colors">
               Enroll
               <ArrowRight className="h-3 w-3 group-hover:translate-x-0.5 transition-transform" />

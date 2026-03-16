@@ -87,7 +87,6 @@ export function LessonItem({ lesson, courseId, index }: LessonItemProps) {
         expanded && "shadow-sm"
       )}
     >
-      {/* Row */}
       <div className="flex items-center gap-3 px-4 py-3 bg-card hover:bg-muted/30 transition-colors">
         <GripVertical className="h-4 w-4 text-muted-foreground/40 shrink-0 cursor-grab" />
 
@@ -165,8 +164,6 @@ export function LessonItem({ lesson, courseId, index }: LessonItemProps) {
               >
                 <Pencil className="h-3.5 w-3.5" />
               </Button>
-
-              {/* Video / player toggle button */}
               <Button
                 size="icon"
                 variant="ghost"
@@ -220,17 +217,15 @@ export function LessonItem({ lesson, courseId, index }: LessonItemProps) {
           )}
         </div>
       </div>
-
-      {/* Expanded panel */}
       {expanded && (
         <div className="border-t border-border bg-muted/20">
           {isReady ? (
-            /* ── Video Player ── */
+
             <div className="p-4">
               <VideoPlayer lessonId={lesson.id} />
             </div>
           ) : isProcessing ? (
-            /* ── Processing state ── */
+
             <div className="flex flex-col items-center justify-center py-10 gap-3 text-center">
               <div className="flex h-12 w-12 items-center justify-center rounded-full bg-muted border border-border">
                 <Loader2 className="h-5 w-5 animate-spin text-muted-foreground" />
@@ -243,7 +238,7 @@ export function LessonItem({ lesson, courseId, index }: LessonItemProps) {
               </div>
             </div>
           ) : lesson.videoStatus === "FAILED" ? (
-            /* ── Failed state ── */
+
             <div className="flex flex-col items-center justify-center py-10 gap-3 text-center">
               <div className="flex h-12 w-12 items-center justify-center rounded-full bg-destructive/10 border border-destructive/20">
                 <AlertCircle className="h-5 w-5 text-destructive" />
@@ -264,7 +259,7 @@ export function LessonItem({ lesson, courseId, index }: LessonItemProps) {
               </div>
             </div>
           ) : (
-            /* ── Upload zone ── */
+
             <div className="px-5 pb-5 pt-4">
               <div className="flex items-center justify-between mb-3">
                 <p className="text-xs font-medium text-muted-foreground uppercase tracking-wider">

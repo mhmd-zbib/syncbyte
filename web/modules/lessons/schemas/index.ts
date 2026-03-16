@@ -31,7 +31,6 @@ export const VideoStatusUpdateSchema = z.object({
   status: VideoStatusSchema,
 });
 
-// Legacy single-part presign
 export const PresignRequestSchema = z.object({
   lessonId: z.string(),
   filename: z.string(),
@@ -44,13 +43,12 @@ export const PresignResponseSchema = z.object({
   expiresInSeconds: z.number(),
 });
 
-// Multipart upload schemas
 export const InitiateMultipartRequestSchema = z.object({
   lessonId: z.string(),
   filename: z.string(),
   contentType: z.string(),
   size: z.number().positive(),
-  /** SHA-256 hex of the full file, computed client-side before upload starts. */
+
   checksum: z.string().optional(),
 });
 

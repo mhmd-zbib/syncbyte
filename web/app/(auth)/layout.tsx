@@ -5,7 +5,6 @@ export default function AuthLayout({
 }) {
   return (
     <div className="min-h-screen bg-background relative overflow-hidden">
-      {/* Dot grid */}
       <div
         aria-hidden
         className="pointer-events-none absolute inset-0 opacity-[0.06] dark:opacity-[0.03] text-foreground"
@@ -15,7 +14,6 @@ export default function AuthLayout({
           backgroundSize: "28px 28px",
         }}
       />
-      {/* Ambient glow */}
       <div
         aria-hidden
         className="pointer-events-none absolute inset-0 flex items-start justify-center pt-10"

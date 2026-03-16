@@ -1,9 +1,7 @@
-// Components
 export { LessonsManager } from "./components/lessons-manager";
 export { LessonItem } from "./components/lesson-item";
 export { VideoUploadZone } from "./components/video-upload-zone";
 
-// API
 export { fetchLessons, createLesson, updateLesson, deleteLesson, updateVideoStatus } from "./apis/lessons.api";
 export {
   presignUpload,
@@ -14,14 +12,12 @@ export {
   abortMultipart,
 } from "./apis/media.api";
 
-// Hooks
 export { useLessons, LESSONS_QUERY_KEY } from "./hooks/use-lessons";
 export { useCreateLesson } from "./hooks/use-create-lesson";
 export { useUpdateLesson } from "./hooks/use-update-lesson";
 export { useDeleteLesson } from "./hooks/use-delete-lesson";
 export { useVideoUpload } from "./hooks/use-video-upload";
 
-// Types
 export type {
   Lesson,
   LessonCreate,
@@ -39,5 +35,4 @@ export type {
   CompleteMultipartResponse,
 } from "./types";
 
-// Schemas
 export { LessonSchema, LessonCreateSchema, LessonUpdateSchema, VideoStatusSchema } from "./schemas";

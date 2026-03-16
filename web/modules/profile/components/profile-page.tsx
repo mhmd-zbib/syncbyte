@@ -50,9 +50,7 @@ export function ProfilePage() {
       <Separator />
       <div className="mx-auto max-w-5xl px-6 py-8">
         <div className="grid grid-cols-1 lg:grid-cols-[280px_1fr] gap-8 items-start">
-          {/* Left sidebar */}
           <div className="space-y-5">
-            {/* Profile card */}
             <Card className="rounded-2xl">
               <CardContent className="p-6 flex flex-col items-center text-center gap-4">
                 <div className="relative">
@@ -95,8 +93,6 @@ export function ProfilePage() {
                 </Button>
               </CardContent>
             </Card>
-
-            {/* Links */}
             <Card className="rounded-2xl">
               <CardHeader className="pb-3">
                 <CardTitle className="text-sm">Links</CardTitle>
@@ -118,10 +114,7 @@ export function ProfilePage() {
               </CardContent>
             </Card>
           </div>
-
-          {/* Right main content */}
           <div className="space-y-6">
-            {/* Header */}
             <div className="flex items-center gap-3">
               <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary/10">
                 <UserCircle2 className="h-5 w-5 text-primary" />
@@ -133,8 +126,6 @@ export function ProfilePage() {
                 </p>
               </div>
             </div>
-
-            {/* Learning stats */}
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
               {[
                 { icon: BookOpen, value: "0", label: "Enrolled", color: "text-blue-500" },
@@ -151,8 +142,6 @@ export function ProfilePage() {
                 </Card>
               ))}
             </div>
-
-            {/* About */}
             <Card className="rounded-2xl">
               <CardHeader className="pb-3">
                 <CardTitle className="text-sm font-semibold">About</CardTitle>
@@ -167,8 +156,6 @@ export function ProfilePage() {
                 </Button>
               </CardContent>
             </Card>
-
-            {/* Activity heatmap placeholder */}
             <Card className="rounded-2xl">
               <CardHeader className="pb-3">
                 <CardTitle className="text-sm font-semibold flex items-center gap-2">
@@ -199,8 +186,6 @@ export function ProfilePage() {
                 </p>
               </CardContent>
             </Card>
-
-            {/* Certificates placeholder */}
             <Card className="rounded-2xl">
               <CardHeader className="pb-3">
                 <CardTitle className="text-sm font-semibold">Certificates</CardTitle>

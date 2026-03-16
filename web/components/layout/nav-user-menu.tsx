@@ -38,12 +38,10 @@ export function NavUserMenu() {
     router.push("/login");
   }
 
-  // ── Not yet hydrated — neutral skeleton, no layout shift ─────────────────
   if (!isHydrated) {
     return <Skeleton className="h-8 w-20 rounded-lg" />;
   }
 
-  // ── Logged OUT — single "Sign in" button ──────────────────────────────────
   if (!isAuthenticated) {
     return (
       <Button
@@ -56,7 +54,6 @@ export function NavUserMenu() {
     );
   }
 
-  // ── Logged IN — avatar → dropdown ────────────────────────────────────────
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>

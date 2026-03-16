@@ -14,7 +14,6 @@ import { CourseSearchSuggestions } from "@/modules/courses/components/course-sea
 import { useNavSearch } from "@/hooks/use-nav-search";
 import { useAuthState } from "@/hooks/use-auth-state";
 
-// ── Logo ─────────────────────────────────────────────────────────────────────
 function NavLogo() {
   return (
     <Link
@@ -37,7 +36,6 @@ function NavLogo() {
   );
 }
 
-// ── Nav links ─────────────────────────────────────────────────────────────────
 function NavLinks() {
   const pathname = usePathname();
   return (
@@ -57,7 +55,6 @@ function NavLinks() {
   );
 }
 
-// ── Search — live, URL-synced via useNavSearch ────────────────────────────────
 function NavSearch() {
   const {
     value,
@@ -118,7 +115,6 @@ function NavSearch() {
   );
 }
 
-// ── Teach button (auth-gated) ────────────────────────────────────────────────
 function TeachButton() {
   const { isHydrated, isAuthenticated } = useAuthState();
   if (!isHydrated || !isAuthenticated) return null;
@@ -137,23 +133,17 @@ function TeachButton() {
   );
 }
 
-// ── Root ─────────────────────────────────────────────────────────────────────
 export function AppNavbar() {
   return (
     <header className="fixed top-0 inset-x-0 z-40 border-b border-border bg-background/80 backdrop-blur-md supports-[backdrop-filter]:bg-background/60">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 h-14 flex items-center gap-3">
-        {/* Left */}
         <NavLogo />
         <NavLinks />
-
-        {/* Center */}
         <div className="flex-1 flex justify-center">
           <Suspense fallback={<div className="w-full max-w-sm h-8" />}>
             <NavSearch />
           </Suspense>
         </div>
-
-        {/* Right */}
         <TeachButton />
         <ThemeToggle />
         <NavUserMenu />

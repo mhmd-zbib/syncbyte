@@ -34,7 +34,7 @@ minio:
   presign-expiry-seconds: 3600
 
 storage:
-  hot-path: ./data/hot   # override to /opt/syncbyte/hot in production
+  hot-path: ./data/hot
   demotion-days: 30
   disk-warning-pct: 75
   disk-critical-pct: 90

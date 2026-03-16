@@ -20,9 +20,6 @@ public class MediaController {
 
     private final MediaService mediaService;
 
-    // ------------------------------------------------------------------
-    // Legacy single-presign (kept for backwards compatibility)
-    // ------------------------------------------------------------------
 
     @PostMapping("/presign")
     @Operation(
@@ -37,9 +34,6 @@ public class MediaController {
         return ResponseEntity.ok(mediaService.presignVideoUpload(request, user));
     }
 
-    // ------------------------------------------------------------------
-    // Multipart upload
-    // ------------------------------------------------------------------
 
     @PostMapping("/multipart/initiate")
     @Operation(

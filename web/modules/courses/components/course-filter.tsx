@@ -47,7 +47,6 @@ export function CourseFilter({ totalCount, isFetching }: CourseFilterProps) {
 
   return (
     <div className="flex flex-col gap-5">
-      {/* Mobile-only inline search */}
       <form onSubmit={handleSearchSubmit} role="search" className="relative sm:hidden flex items-center">
         <Button
           type="submit"
@@ -79,11 +78,8 @@ export function CourseFilter({ totalCount, isFetching }: CourseFilterProps) {
           </Button>
         )}
       </form>
-
-      {/* Controls row */}
       <div className="flex items-center justify-between gap-3 flex-wrap">
         <div className="flex items-center gap-2">
-          {/* Filters label + active count badge */}
           <div className="flex items-center gap-1.5 text-muted-foreground mr-1">
             <SlidersHorizontal className="h-3.5 w-3.5" />
             <span className="text-xs font-medium hidden sm:inline">Filters</span>
@@ -136,8 +132,6 @@ export function CourseFilter({ totalCount, isFetching }: CourseFilterProps) {
             </Button>
           )}
         </div>
-
-        {/* Result count */}
         <span className="text-xs text-muted-foreground tabular-nums shrink-0">
           {isFetching ? (
             <Skeleton className="inline-block w-16 h-3" />
@@ -149,8 +143,6 @@ export function CourseFilter({ totalCount, isFetching }: CourseFilterProps) {
           )}
         </span>
       </div>
-
-      {/* Category pills */}
       <ToggleGroup
         type="single"
         value={filters.category}
@@ -169,8 +161,6 @@ export function CourseFilter({ totalCount, isFetching }: CourseFilterProps) {
           </ToggleGroupItem>
         ))}
       </ToggleGroup>
-
-      {/* Active search + level chips */}
       {(filters.search || filters.level !== "all") && (
         <div className="flex items-center gap-2 flex-wrap">
           <span className="text-xs text-muted-foreground">Active:</span>

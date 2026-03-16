@@ -97,7 +97,6 @@ export function SettingsPage() {
     <div className="min-h-screen bg-background pt-14">
       <Separator />
       <div className="mx-auto max-w-4xl px-6 py-8 space-y-8">
-        {/* Header */}
         <div className="flex items-center gap-3">
           <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary/10">
             <Settings className="h-5 w-5 text-primary" />
@@ -129,8 +128,6 @@ export function SettingsPage() {
               Appearance
             </TabsTrigger>
           </TabsList>
-
-          {/* ── Account tab ─────────────────────────────────────── */}
           <TabsContent value="account" className="space-y-5">
             <Card className="rounded-2xl">
               <CardHeader>
@@ -242,8 +239,6 @@ export function SettingsPage() {
               </CardContent>
             </Card>
           </TabsContent>
-
-          {/* ── Security tab ─────────────────────────────────────── */}
           <TabsContent value="security" className="space-y-5">
             <Card className="rounded-2xl">
               <CardHeader>
@@ -321,8 +316,6 @@ export function SettingsPage() {
               </CardContent>
             </Card>
           </TabsContent>
-
-          {/* ── Notifications tab ────────────────────────────────── */}
           <TabsContent value="notifications" className="space-y-5">
             <Card className="rounded-2xl">
               <CardHeader>
@@ -373,8 +366,6 @@ export function SettingsPage() {
               </CardContent>
             </Card>
           </TabsContent>
-
-          {/* ── Appearance tab ───────────────────────────────────── */}
           <TabsContent value="appearance" className="space-y-5">
             <Card className="rounded-2xl">
               <CardHeader>
@@ -426,7 +417,7 @@ export function SettingsPage() {
                       <p className="text-sm font-medium">{title}</p>
                       <p className="text-xs text-muted-foreground mt-0.5">{description}</p>
                     </div>
-                    <ToggleSwitch enabled={enabled} onChange={() => {}} />
+                    <ToggleSwitch enabled={enabled} onChange={() => } />
                   </div>
                 ))}
               </CardContent>

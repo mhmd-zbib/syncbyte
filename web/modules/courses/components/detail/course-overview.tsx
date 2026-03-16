@@ -25,7 +25,6 @@ function formatDuration(minutes: number) {
   return `${h}h ${m}m`;
 }
 
-// Generates what you'll learn bullets from description (placeholder until backend supports it)
 function generateLearningOutcomes(course: Course): string[] {
   const level = LEVEL_LABELS[course.level] ?? course.level;
   const category = course.category ? (CATEGORY_LABELS[course.category] ?? course.category) : null;
@@ -83,7 +82,6 @@ export function CourseOverview({ course }: CourseOverviewProps) {
 
   return (
     <div className="space-y-8">
-      {/* What you'll learn */}
       <Card className="rounded-2xl border-border/60">
         <CardContent className="p-6">
           <h3 className="text-base font-bold mb-4">What you&apos;ll learn</h3>
@@ -97,8 +95,6 @@ export function CourseOverview({ course }: CourseOverviewProps) {
           </div>
         </CardContent>
       </Card>
-
-      {/* Requirements */}
       <div>
         <h3 className="text-base font-bold mb-3">Requirements</h3>
         <ul className="space-y-2">
@@ -118,8 +114,6 @@ export function CourseOverview({ course }: CourseOverviewProps) {
           ))}
         </ul>
       </div>
-
-      {/* Description */}
       {course.description && (
         <div>
           <h3 className="text-base font-bold mb-3">About this course</h3>
@@ -128,8 +122,6 @@ export function CourseOverview({ course }: CourseOverviewProps) {
           </p>
         </div>
       )}
-
-      {/* Course details grid */}
       {meta.length > 0 && (
         <div>
           <h3 className="text-base font-bold mb-3">Course details</h3>
@@ -146,8 +138,6 @@ export function CourseOverview({ course }: CourseOverviewProps) {
           </dl>
         </div>
       )}
-
-      {/* Instructor section */}
       <div>
         <h3 className="text-base font-bold mb-4">Your instructor</h3>
         <div className="flex items-start gap-4">

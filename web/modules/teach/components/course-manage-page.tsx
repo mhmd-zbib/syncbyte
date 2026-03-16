@@ -167,8 +167,6 @@ export function CourseManagePage({ courseId }: CourseManagePageProps) {
   return (
     <div className="min-h-screen bg-background pt-14">
       <Separator />
-
-      {/* Sticky toolbar */}
       <div className="sticky top-14 z-30 bg-background/95 backdrop-blur-sm border-b border-border">
         <div className="px-6 py-3 flex items-center gap-3">
           <Button asChild variant="ghost" size="sm" className="-ml-2">
@@ -239,8 +237,6 @@ export function CourseManagePage({ courseId }: CourseManagePageProps) {
           </div>
         </div>
       </div>
-
-      {/* Body */}
       {isLoading ? (
         <div className="flex items-center justify-center py-20">
           <Loader2 className="h-5 w-5 animate-spin text-muted-foreground" />
@@ -252,7 +248,6 @@ export function CourseManagePage({ courseId }: CourseManagePageProps) {
         </div>
       ) : (
         <>
-        {/* Mobile section picker */}
         <div className="lg:hidden border-b border-border">
           <div className="flex">
             {SIDEBAR_SECTIONS.map((section) => (
@@ -273,7 +268,6 @@ export function CourseManagePage({ courseId }: CourseManagePageProps) {
         </div>
 
         <div className="flex min-h-[calc(100vh-7rem)]">
-          {/* Sidebar */}
           <aside className="w-64 border-r border-border sticky top-[7rem] h-[calc(100vh-7rem)] overflow-y-auto shrink-0 hidden lg:block">
             <nav className="p-3 space-y-0.5">
               {SIDEBAR_SECTIONS.map((section) => {
@@ -314,14 +308,11 @@ export function CourseManagePage({ courseId }: CourseManagePageProps) {
               })}
             </nav>
           </aside>
-
-          {/* Main content */}
           <main className="flex-1 min-w-0">
             <div className="max-w-3xl px-6 lg:px-10 py-8 mx-0">
               {activeSection === "landing" && (
                 <Form {...form}>
                   <form onSubmit={form.handleSubmit(onSave)} className="space-y-8">
-                    {/* Section header */}
                     <div>
                       <h2 className="text-lg font-semibold">Course Landing Page</h2>
                       <p className="text-sm text-muted-foreground mt-1">
@@ -329,8 +320,6 @@ export function CourseManagePage({ courseId }: CourseManagePageProps) {
                         help students find and choose your course.
                       </p>
                     </div>
-
-                    {/* Title */}
                     <FormField
                       control={form.control}
                       name="title"
@@ -351,8 +340,6 @@ export function CourseManagePage({ courseId }: CourseManagePageProps) {
                         </FormItem>
                       )}
                     />
-
-                    {/* Description */}
                     <FormField
                       control={form.control}
                       name="description"
@@ -375,8 +362,6 @@ export function CourseManagePage({ courseId }: CourseManagePageProps) {
                         </FormItem>
                       )}
                     />
-
-                    {/* Thumbnail */}
                     <FormField
                       control={form.control}
                       name="thumbnailUrl"
@@ -415,8 +400,6 @@ export function CourseManagePage({ courseId }: CourseManagePageProps) {
                     />
 
                     <Separator />
-
-                    {/* Course Details */}
                     <div>
                       <h3 className="text-sm font-semibold mb-5">Course Details</h3>
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
@@ -532,8 +515,6 @@ export function CourseManagePage({ courseId }: CourseManagePageProps) {
                         />
                       </div>
                     </div>
-
-                    {/* Visibility card */}
                     <div className="flex items-center justify-between p-4 border border-border rounded-xl bg-card">
                       <div>
                         <p className="text-sm font-semibold">
@@ -563,8 +544,6 @@ export function CourseManagePage({ courseId }: CourseManagePageProps) {
                         {isPublished ? "Unpublish" : "Publish course"}
                       </Button>
                     </div>
-
-                    {/* Save */}
                     <div className="flex justify-end pb-10">
                       <Button type="submit" disabled={updateCourse.isPending} className="px-8">
                         {updateCourse.isPending ? (

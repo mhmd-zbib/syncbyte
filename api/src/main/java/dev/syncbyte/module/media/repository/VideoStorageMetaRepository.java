@@ -16,14 +16,14 @@ public interface VideoStorageMetaRepository extends JpaRepository<VideoStorageMe
 
     Optional<VideoStorageMeta> findByLessonId(UUID lessonId);
 
-    /** HOT videos not accessed since the given cutoff — LRU demotion candidates. */
+
     List<VideoStorageMeta> findByTierAndLastAccessedBeforeOrderByLastAccessedAsc(
             StorageTier tier, Instant cutoff);
 
-    /** HOT videos sorted oldest-first (for time-based demotion under disk pressure). */
+
     List<VideoStorageMeta> findByTierOrderByLastAccessedAsc(StorageTier tier, Pageable pageable);
 
-    /** HOT videos sorted largest-first (for size-based demotion under critical disk pressure). */
+
     List<VideoStorageMeta> findByTierOrderByHotSizeBytesDesc(StorageTier tier, Pageable pageable);
 
     @Query("SELECT COALESCE(SUM(m.hotSizeBytes), 0) FROM VideoStorageMeta m WHERE m.tier = :tier")

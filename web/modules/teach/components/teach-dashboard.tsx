@@ -59,7 +59,6 @@ function CourseRow({ course }: { course: Course }) {
 
   return (
     <div className="flex items-center gap-4 px-6 py-4 hover:bg-muted/30 transition-colors border-b border-border last:border-b-0">
-      {/* Thumbnail */}
       <div className="w-[100px] h-[60px] rounded-md bg-muted shrink-0 overflow-hidden border border-border">
         {course.thumbnailUrl ? (
           <img
@@ -73,8 +72,6 @@ function CourseRow({ course }: { course: Course }) {
           </div>
         )}
       </div>
-
-      {/* Title + meta */}
       <div className="flex-1 min-w-0">
         <p className="text-sm font-semibold leading-snug truncate">{course.title}</p>
         <div className="flex items-center gap-2 mt-1.5 flex-wrap">
@@ -94,8 +91,6 @@ function CourseRow({ course }: { course: Course }) {
           )}
         </div>
       </div>
-
-      {/* Stats */}
       <div className="hidden md:flex items-center gap-8 text-xs text-muted-foreground shrink-0">
         <div className="text-center min-w-[48px]">
           <p className="text-sm font-semibold text-foreground">
@@ -117,8 +112,6 @@ function CourseRow({ course }: { course: Course }) {
           </div>
         )}
       </div>
-
-      {/* Actions */}
       <div className="flex items-center gap-2 shrink-0">
         <Button
           size="sm"
@@ -170,8 +163,6 @@ export function TeachDashboard() {
   return (
     <div className="min-h-screen bg-background pt-14">
       <Separator />
-
-      {/* Header */}
       <div className="border-b border-border">
         <div className="mx-auto max-w-6xl px-6 py-6 flex items-end justify-between gap-4">
           <div>
@@ -190,7 +181,6 @@ export function TeachDashboard() {
       </div>
 
       <div className="mx-auto max-w-6xl px-6 py-8 space-y-8">
-        {/* Stats */}
         {isLoading ? (
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
             {Array.from({ length: 4 }).map((_, i) => (
@@ -209,8 +199,6 @@ export function TeachDashboard() {
             />
           </div>
         )}
-
-        {/* Courses list */}
         <div>
           <div className="flex items-center justify-between mb-4">
             <h2 className="text-base font-semibold">Your courses</h2>
